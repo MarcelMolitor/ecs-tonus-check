@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECS Tonus-Check & Phänotyp-Assessment | Marcel Molitor</title>
+  <meta name="description" content="Wissenschaftliches Selbst-Assessment zur Einschätzung des individuellen Endocannabinoid-Tonus (AEA, 2-AG, FAAH, CB1/CB2) nach dem CECD-Modell." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono für biochemische Kennzahlen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            biotech: {
+              bg: '#090d16',
+              card: '#111827',
+              cardHover: '#161f33',
+              border: '#1e293b',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              amber: '#f59e0b',
+              rose: '#f43f5e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.06) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid #1e293b;
+    }
+
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      background-color: #161f33;
+      transform: translateY(-1px);
+    }
+
+    .option-card.selected {
+      border-color: #10b981;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.08));
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 flex flex-col">
+
+  <!-- Toast Benachrichtigung (für Zwischenspeicherung & Kopieren ohne alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 border border-emerald-500/50 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="toast-message">Aktion erfolgreich ausgeführt.</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#090d16]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand / Rückkehr zur Hauptseite -->
+      <div class="flex items-center gap-3">
+        <a href="https://marcelmolitor.github.io/" class="group flex items-center gap-3 text-slate-100 hover:text-emerald-400 transition-colors">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/40 flex items-center justify-center shadow-inner">
+            <!-- Molekül / Rezeptor SVG Icon -->
+            <svg class="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 19 6 19 14 12 18 5 14 5 6 12 2"></polygon>
+              <circle cx="12" cy="10" r="2.5" class="fill-cyan-400/40 stroke-cyan-400"></circle>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="19" y1="14" x2="22" y2="16"></line>
+              <line x1="5" y1="14" x2="2" y2="16"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-sm sm:text-base tracking-tight flex items-center gap-2">
+              <span>Marcel Molitor</span>
+              <span class="text-slate-600">/</span>
+              <span class="text-emerald-400">ECS Tonus-Check</span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Endocannabinoid-System Forschung & Homöostase-Analyse</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Links zu den bestehenden Atlanten -->
+      <nav class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <a href="https://marcelmolitor.github.io/" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors">
+          ← Startseite
+        </a>
+        <a href="https://marcelmolitor.github.io/" title="Zum Wissensatlas auf der Hauptseite" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-400 hover:border-cyan-500/50 transition-colors">
+          Wissensatlas
+        </a>
+        <a href="https://marcelmolitor.github.io/" title="Zum ECS Food Atlas auf der Hauptseite" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 hover:border-emerald-500/50 transition-colors">
+          ECS Food Atlas
+        </a>
+      </nav>
+    </div>
+
+    <!-- Wissenschaftlicher Hinweis-Banner -->
+    <div class="bg-slate-900/90 border-t border-slate-800/80 px-4 py-1.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-medium">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Wissenschaftliches Selbst-Assessment · Kein medizinisches Diagnoseinstrument
+          </span>
+        </div>
+        <span class="font-mono text-slate-500 hidden md:inline">Modellbasis: CECD-Hypothese (Russo) & Enzym-Kinetik (FAAH/MAGL)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptinhalt -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: EINFÜHRUNG & MODELL-ÜBERSICHT                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-intro" class="fade-in space-y-8">
+      <div class="glass-panel rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <!-- Subtiles Dekor-Grid -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono mb-5">
+          <span>PHÄNOTYP-ASSESSMENT v2.4</span>
+          <span>•</span>
+          <span>6 BIOLOGISCHE DOMÄNEN</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight mb-4">
+          Endocannabinoid-Tonus & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Homöostase-Profil</span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-8">
+          Der <strong class="text-white font-semibold">Endocannabinoid-Tonus</strong> beschreibt die funktionale Gesamtaktivität deines Endocannabinoid-Systems (ECS). Er ergibt sich aus dem dynamischen Gleichgewicht zwischen der Synthese der endogenen Liganden <span class="text-emerald-400 font-medium">Anandamid (AEA)</span> und <span class="text-cyan-400 font-medium">2-Arachidonoylglycerol (2-AG)</span>, der Rezeptordichte (<span class="text-cyan-400 font-mono text-xs">CB1 / CB2</span>) sowie der Abbaugeschwindigkeit durch die Enzyme <span class="text-amber-400 font-mono text-xs">FAAH</span> und <span class="text-amber-400 font-mono text-xs">MAGL</span>. Nach dem Konzept des <em>Clinical Endocannabinoid Deficiency (CECD)</em> von Dr. Ethan Russo kann ein dauerhaft reduzierter Basaltonus die Stressresilienz, Schlafarchitektur, Schmerzverarbeitung und viszerale Homöostase beeinträchtigen.
+        </p>
+
+        <!-- Biochemische Säulen Karten -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Liganden-Tonus</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">AEA & 2-AG</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong>Anandamid</strong> puffert akute Stressreaktionen & Stimmung; <strong>2-AG</strong> steuert als retrograder Neurotransmitter die synaptische Plastizität, Schlafphasen und Nozizeption.
+            </p>
+          </div>
+
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Rezeptor-System</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">CB1 & CB2</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong>CB1</strong> dominiert im ZNS und enterischen Nervensystem; <strong>CB2</strong> reguliert Immunzellen, Mikroglia und die Auflösung stiller Entzündungsprozesse.
+            </p>
+          </div>
+
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Enzym-Kinetik</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">FAAH & MAGL</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong>FAAH</strong> hydrolysiert Anandamid (beeinflusst durch den Polymorphismus <em>rs324420</em>), während <strong>MAGL</strong> den 2-AG-Spiegel zeitlich präzise begrenzt.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 Domänen Vorschau -->
+        <div class="border-t border-slate-800 pt-6 mb-8">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Erfasste Funktionsdomänen (12 Fragen · ca. 3 Minuten)</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>1. Stressresilienz & HPA-Achse</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span>2. Schlaf & Zirkadianik</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>3. Schmerzmodulation</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>4. Darm-Hirn-Achse (ENS)</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span>5. Immunbalance & CB2</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>6. Lebensstil & Lipide</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <button id="btn-start" type="button" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+            <span>Phänotyp-Assessment starten</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <button id="btn-demo" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>Beispiel-Auswertung ansehen</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: INTERAKTIVES 12-FRAGEN-ASSESSMENT                             -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="hidden fade-in space-y-6">
+      <!-- Fortschritts-Header -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="quiz-domain-badge" class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              Domäne 1/6
+            </span>
+            <span id="quiz-domain-title" class="text-sm font-semibold text-slate-200">
+              Stressresilienz & HPA-Achse
+            </span>
+          </div>
+          <div class="text-xs font-mono text-slate-400">
+            Frage <span id="quiz-step-current" class="text-white font-semibold">1</span> von <span id="quiz-step-total">12</span>
+            (<span id="quiz-percent">8%</span>)
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-emerald-400 transition-all duration-300 rounded-full" style="width: 8.33%"></div>
+        </div>
+
+        <!-- Domänen-Step-Indikatoren -->
+        <div class="grid grid-cols-6 gap-1.5 mt-3" id="domain-pills">
+          <!-- Wird per JS befüllt -->
+        </div>
+      </div>
+
+      <!-- Fragen-Karte -->
+      <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="mb-6">
+          <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            <span id="quiz-biomarker-tag">Biomarker-Fokus: Cortisol-Rückkopplung & Anandamid (AEA)</span>
+          </div>
+          <h2 id="quiz-question-text" class="text-lg sm:text-2xl font-semibold text-white leading-snug mb-2">
+            Fragetext wird geladen...
+          </h2>
+          <p id="quiz-question-context" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Wissenschaftlicher Kontext zur Frage...
+          </p>
+        </div>
+
+        <!-- 5-stufige Likert-Optionen -->
+        <div id="quiz-options-container" class="space-y-3">
+          <!-- Wird dynamisch gerendert -->
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-800">
+          <button id="btn-prev" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Zurück</span>
+          </button>
+
+          <div class="text-xs text-slate-500 hidden sm:block">
+            Tipp: Wähle eine Antwort für automatischen Fortschritt oder nutze „Weiter“
+          </div>
+
+          <button id="btn-next" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
+            <span id="btn-next-label">Weiter</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: AUSWERTUNGS-DASHBOARD & PHÄNOTYP-ANALYSE                      -->
+    <!-- ===================================================================== -->
+    <section id="view-results" class="hidden fade-in space-y-8">
+
+      <!-- Top Summary Header -->
+      <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl border-t-4" id="result-top-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border" id="result-phenotype-badge">
+              PHÄNOTYP-KLASSIFIKATION
+            </div>
+            <h1 id="result-phenotype-title" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Optimaler homöostatischer Tonus
+            </h1>
+            <p id="result-phenotype-summary" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Zusammenfassung des Ergebnisses...
+            </p>
+          </div>
+
+          <!-- Gesamt-Score Anzeige -->
+          <div class="flex-shrink-0 bg-[#090d16] border border-slate-800 rounded-2xl p-5 sm:p-6 text-center min-w-[200px]">
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">ECS-Tonus-Index</div>
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="result-total-score" class="text-4xl sm:text-5xl font-bold font-mono text-emerald-400">78</span>
+              <span class="text-sm font-mono text-slate-500">/ 100</span>
+            </div>
+            <div id="result-score-sublabel" class="text-xs text-slate-400 mt-2">
+              Stabile synaptische Homöostase
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-slate-800">
+          <button id="btn-copy-markdown" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Ergebnis-Profil als Markdown kopieren</span>
+          </button>
+
+          <button id="btn-restart" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Assessment neu starten</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid: Radar-Chart & Biochemische Modell-Schätzung -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Radar Chart (6 Domänen) -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-base sm:text-lg font-semibold text-white">6-Domänen-Homöostase-Profil</h2>
+              <span class="text-xs font-mono text-cyan-400">0–100 Skala</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">
+              Funktionale Ausprägung entlang der sechs primären physiologischen ECS-Achsen.
+            </p>
+          </div>
+          <div class="relative w-full h-[300px] sm:h-[330px] flex items-center justify-center">
+            <canvas id="ecsRadarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Biochemische Modell-Schätzung -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-6 space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-base sm:text-lg font-semibold text-white">Biochemische Modell-Schätzung</h2>
+              <span class="text-xs font-mono text-amber-400">In-silico Proxy</span>
+            </div>
+            <p class="text-xs text-slate-400">
+              Abgeleitete Aktivitätsindikatoren für Liganden-Tonus, Enzymabbau und Rezeptor-Resilienz.
+            </p>
+          </div>
+
+          <!-- Indikator 1: AEA-Tonus -->
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-emerald-400">Geschätzter AEA-Tonus (Anandamid)</span>
+              <span id="bio-aea-val" class="font-mono font-semibold text-white">72% · Stabil</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="bio-aea-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 72%"></div>
+            </div>
+            <p id="bio-aea-desc" class="text-xs text-slate-400 leading-relaxed">
+              Puffert die Amygdala-Aktivität und begrenzt überschießende Cortisol-Reaktionen unter Stress.
+            </p>
+          </div>
+
+          <!-- Indikator 2: 2-AG-Tonus -->
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-cyan-400">Geschätzter 2-AG-Tonus (2-Arachidonoylglycerol)</span>
+              <span id="bio-2ag-val" class="font-mono font-semibold text-white">68% · Ausgeglichen</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="bio-2ag-bar" class="h-full bg-cyan-500 rounded-full transition-all duration-500" style="width: 68%"></div>
+            </div>
+            <p id="bio-2ag-desc" class="text-xs text-slate-400 leading-relaxed">
+              Steuert retrograde synaptische Hemmung, Schmerzschwelle und zirkadiane Schlaf-Wach-Übergänge.
+            </p>
+          </div>
+
+          <!-- Indikator 3: FAAH-Abbauaktivität -->
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-amber-400">Geschätzte FAAH-Abbauaktivität</span>
+              <span id="bio-faah-val" class="font-mono font-semibold text-white">Moderat</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="bio-faah-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 45%"></div>
+            </div>
+            <p id="bio-faah-desc" class="text-xs text-slate-400 leading-relaxed">
+              Die <em>Fatty Acid Amide Hydrolase</em> bestimmt die Halbwertszeit von AEA. Genetische Varianten wie <strong>FAAH rs324420 (C385A)</strong> reduzieren die Enzymstabilität und erhöhen den endogenen AEA-Basalspiegel.
+            </p>
+          </div>
+
+          <!-- Indikator 4: CB2-Immun-Resilienz -->
+          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-teal-300">CB2-Immun- & Entzündungs-Resilienz</span>
+              <span id="bio-cb2-val" class="font-mono font-semibold text-white">75% · Robust</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="bio-cb2-bar" class="h-full bg-teal-400 rounded-full transition-all duration-500" style="width: 75%"></div>
+            </div>
+            <p id="bio-cb2-desc" class="text-xs text-slate-400 leading-relaxed">
+              Reflektiert die periphere Immun-Homöostase, Geweberegeneration und Darmbarriere-Integrität.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domänen-Detailanalyse -->
+      <div class="glass-panel rounded-2xl p-6 sm:p-8">
+        <h2 class="text-lg font-semibold text-white mb-1">Domänen-Aufschlüsselung & Engpass-Analyse</h2>
+        <p class="text-xs text-slate-400 mb-5">Einzelbewertung deiner sechs physiologischen Funktionsbereiche inklusive prioritärem Fokusbereich.</p>
+        <div id="domain-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dynamisch gefüllt -->
+        </div>
+      </div>
+
+      <!-- Personalisierte Evidenz-Empfehlungen (Verknüpfung zu den Projekten) -->
+      <div class="space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span>Personalisierte Evidenz-Hebel & Atlas-Verknüpfungen</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Karte 1: Ernährungs-Hebel -> ECS Food Atlas -->
+          <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-l-4 border-l-emerald-500">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">1. Nutritive Modulation</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">ECS Food Atlas</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-white mb-3">Gezielte Fettsäure- & Enzym-Modulation</h3>
+              <ul id="rec-nutrition-list" class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-6">
+                <!-- Dynamisch je nach Profil -->
+              </ul>
+            </div>
+
+            <a href="https://marcelmolitor.github.io/" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium transition-colors">
+              <span>Substanzen im ECS Food Atlas nachschlagen</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <!-- Karte 2: Lebensstil-Protokolle -->
+          <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-l-4 border-l-cyan-500">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">2. Physiologische Protokolle</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Bio-Regulation</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-white mb-3">Endogene Liganden-Synthese & Rezeptor-Sensitivität</h3>
+              <ul id="rec-lifestyle-list" class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-6">
+                <!-- Dynamisch je nach Profil -->
+              </ul>
+            </div>
+
+            <a href="https://marcelmolitor.github.io/" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium transition-colors">
+              <span>Signalwege im Wissensatlas vertiefen</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Karte 3: Wissensatlas & Buch-Vertiefung -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 bg-gradient-to-r from-[#111827] via-[#111827] to-[#0f1f2e] border border-slate-800">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-400">
+                <span>WISSENSCHAFTLICHE VERTIEFUNG</span>
+                <span>•</span>
+                <span>FACHLITERATUR & WISSENSATLAS</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-white">
+                „Das Endocannabinoid-System“ & Interaktiver Wissensatlas
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Für eine tiefgehende Analyse der Rezeptor-Pharmakologie (CB1, CB2, TRPV1, PPAR-α), des Endocannabinoidoms sowie der Genetik rund um <strong>FAAH rs324420</strong> und <strong>CNR1</strong> findest du alle strukturierten Monographien im <strong>Wissensatlas</strong> sowie im Fachbuch <em>„Das Endocannabinoid-System“</em> von Marcel Molitor.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto flex-shrink-0">
+              <a href="https://marcelmolitor.github.io/" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-medium text-center transition-colors">
+                Zum Wissensatlas →
+              </a>
+              <a href="https://marcelmolitor.github.io/" class="px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-medium text-center transition-colors">
+                Mehr zum Buch erfahren →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#070a12] py-6 px-4 sm:px-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        © 2026 <a href="https://marcelmolitor.github.io/" class="text-slate-300 hover:text-emerald-400 transition-colors">Marcel Molitor</a> · Endocannabinoid-System Forschung
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://marcelmolitor.github.io/" class="hover:text-slate-300 transition-colors">Hauptseite</a>
+        <a href="https://marcelmolitor.github.io/" class="hover:text-slate-300 transition-colors">Wissensatlas</a>
+        <a href="https://marcelmolitor.github.io/" class="hover:text-slate-300 transition-colors">ECS Food Atlas</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIK (ASSESSMENT ENGINE, SCORING & CHART.JS)              -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Wissenschaftlicher Fragenkatalog:
+     * 6 biologische Domänen à 2 Fragen = 12 Fragen.
+     * Jede Antwort liefert einen Homöostase-Score von 0 bis 4 Punkten (0 = stark dysreguliert / niedriger Tonus, 4 = optimal homöostatisch).
+     */
+    const DOMAINS = [
+      {
+        id: 'stress',
+        shortName: 'Stress & HPA',
+        fullName: 'Stressresilienz & HPA-Achse',
+        color: '#10b981',
+        description: 'Cortisol-Rückkopplung, Amygdala-Dämpfung und basaler Anandamid-Tonus (AEA).'
+      },
+      {
+        id: 'sleep',
+        shortName: 'Schlaf & Zirkadianik',
+        fullName: 'Schlafarchitektur & Zirkadianik',
+        color: '#06b6d4',
+        description: 'Einschlaf-Latenz, Tiefschlaf-Kontinuität und zirkadianer 2-AG-Rhythmus.'
+      },
+      {
+        id: 'pain',
+        shortName: 'Schmerzmodulation',
+        fullName: 'Schmerzmodulation & Nozizeption',
+        color: '#f59e0b',
+        description: 'Periphere/zentrale Reizschwelle, Kopfschmerz- und Spannungsneigung (CECD-Indikatoren).'
+      },
+      {
+        id: 'gut',
+        shortName: 'Darm-Hirn-Achse',
+        fullName: 'Enterisches Nervensystem & Darm-Hirn-Achse',
+        color: '#10b981',
+        description: 'Viszerale Sensitivität, Motilität und CB1/CB2-vermittelte Barriere-Integrität.'
+      },
+      {
+        id: 'immune',
+        shortName: 'Immunbalance',
+        fullName: 'Immunbalance & Entzündungsregulation',
+        color: '#06b6d4',
+        description: 'Regenerationsgeschwindigkeit, Entzündungsauflösung und CB2-Rezeptoraktivität.'
+      },
+      {
+        id: 'lifestyle',
+        shortName: 'Lebensstil & Lipide',
+        fullName: 'Lebensstil- & Ernährungs-Modulatoren',
+        color: '#f59e0b',
+        description: 'Endogene AEA-Stimulation durch Bewegung, Omega-3/6-Substratbalance und Thermoregulation.'
+      }
+    ];
+
+    const QUESTIONS = [
+      // Domäne 1: Stressresilienz & HPA-Achse
+      {
+        id: 'q1',
+        domainIndex: 0,
+        biomarker: 'Biomarker-Fokus: Cortisol-Rückkopplung & basales Anandamid (AEA)',
+        text: 'Wie schnell kehrt dein Nervensystem nach einer unerwarteten Stressbelastung oder hohen kognitiven Anspannung wieder in einen ruhigen Grundzustand zurück?',
+        context: 'Basales Anandamid (AEA) hält in der Amygdala eine tonische Hemmung aufrecht. Sinkt AEA durch akuten Stress (via CRH-vermittelter FAAH-Aktivierung), entscheidet die Geschwindigkeit der AEA-Resynthese über die Erholung der HPA-Achse.',
+        options: [
+          { score: 0, label: 'Sehr verzögert (oft bis zum nächsten Tag)', detail: 'Anhaltende innere Unruhe, Gedankenkreisen und langsame Puls-/Spannungsnormalisierung.' },
+          { score: 1, label: 'Eher langsam (mehrere Stunden)', detail: 'Deutliche Nachwirkung von Stressreizen; Abschalten fällt abends spürbar schwer.' },
+          { score: 2, label: 'Moderat (1–2 Stunden Erholungszeit)', detail: 'Situationsabhängig; bei moderatem Stress gute Regulation, bei Häufung Überlastung.' },
+          { score: 3, label: 'Zügig (innerhalb von 30–60 Minuten)', detail: 'Stabile vegetative Gegenregulation und verlässliche mentale Distanzierung.' },
+          { score: 4, label: 'Sehr rasch und resilient (< 30 Minuten)', detail: 'Hohe emotionale Pufferkapazität, ruhiger Grundtonus auch in intensiven Phasen.' }
+        ]
+      },
+      {
+        id: 'q2',
+        domainIndex: 0,
+        biomarker: 'Biomarker-Fokus: Furchtextinktion & FAAH-Enzymaktivität',
+        text: 'Wie ausgeprägt ist deine innere Grundanspannung oder Reizbarkeit in Phasen ohne unmittelbare äußere Bedrohung?',
+        context: 'Eine erhöhte FAAH-Enzymaktivität baut Anandamid rascher ab und korreliert in Humanstudien mit erhöhter Grundängstlichkeit und geringerer Stresstoleranz.',
+        options: [
+          { score: 0, label: 'Dauerhaft hohe Grundanspannung', detail: 'Häufiges Gefühl von Überreizung, Nervosität oder unterschwelliger Alarmbereitschaft.' },
+          { score: 1, label: 'Oft angespannt oder leicht reizbar', detail: 'Kleine Störungen lösen rasch spürbare vegetative Stressreaktionen aus.' },
+          { score: 2, label: 'Wechselhaft / phasenweise angespannt', detail: 'Ausgeglichen in ruhigen Wochen, aber schnell dünnhäutig bei Schlafmangel oder Termindruck.' },
+          { score: 3, label: 'Überwiegend gelassen und stabil', detail: 'Solide innere Ruhe mit nur gelegentlichen Spannungsspitzen.' },
+          { score: 4, label: 'Ausgeprägte Gelassenheit & Ruhe', detail: 'Konstant ausgeglichener Grundzustand (ähnlich dem FAAH-Low-Phänotyp).' }
+        ]
+      },
+
+      // Domäne 2: Schlafarchitektur & Zirkadianik
+      {
+        id: 'q3',
+        domainIndex: 1,
+        biomarker: 'Biomarker-Fokus: Zirkadiane 2-AG-Rhythmik & CB1-Modulation',
+        text: 'Wie gestaltet sich deine Einschlafphase und das abendliche Herunterfahren des zentralen Nervensystems?',
+        context: '2-Arachidonoylglycerol (2-AG) folgt einem ausgeprägten zirkadianen Rhythmus und unterstützt über zentrale CB1-Rezeptoren den Übergang in den Non-REM-Schlaf.',
+        options: [
+          { score: 0, label: 'Regelmäßig > 60 Min. Einschlafzeit', detail: 'Ausgeprägte Einschlafstörungen trotz körperlicher Müdigkeit ("tired but wired").' },
+          { score: 1, label: 'Häufig 30–60 Min. Einschlafzeit', detail: 'Mehrmals pro Woche verzögertes Einschlafen und unruhige Abendstunden.' },
+          { score: 2, label: 'Gelegentlich verzögert (20–30 Min.)', detail: 'Meist akzeptabel, aber empfindlich gegenüber spätem Licht, Arbeit oder Stress.' },
+          { score: 3, label: 'Meist zügig (10–20 Min.)', detail: 'Verlässlicher abendlicher Müdigkeitsanstieg und unkompliziertes Einschlafen.' },
+          { score: 4, label: 'Sehr konstantes Einschlafen (< 15 Min.)', detail: 'Präziser zirkadianer Rhythmus und müheloser Übergang in den Schlaf.' }
+        ]
+      },
+      {
+        id: 'q4',
+        domainIndex: 1,
+        biomarker: 'Biomarker-Fokus: Schlafkontinuität & Slow-Wave-Sleep-Stabilität',
+        text: 'Wie erholsam und durchgängig erlebst du deine Nachtruhe über die letzten 4 Wochen?',
+        context: 'Eine intakte Endocannabinoid-Signalübertragung stabilisiert die Tiefschlafarchitektur und verhindert nächtliche Cortisol-Arousals.',
+        options: [
+          { score: 0, label: 'Stark fragmentiert & kaum erholsam', detail: 'Mehrfaches nächtliches Erwachen, morgendliche Erschöpfung trotz ausreichender Bettzeit.' },
+          { score: 1, label: 'Häufig unterbrochen / flacher Schlaf', detail: 'Regelmäßiges Aufwachen (z. B. zwischen 2 und 4 Uhr) mit erschwertem Wiedereinschlafen.' },
+          { score: 2, label: 'Mäßig erholsam', detail: '1–2 kurze Wachphasen pro Nacht, subjektive Erholung schwankt deutlich.' },
+          { score: 3, label: 'Überwiegend durchgängig & erholsam', detail: 'Gute Schlafkontinuität und meist waches, klares Gefühl am Morgen.' },
+          { score: 4, label: 'Tiefe, ununterbrochene Regeneration', detail: 'Hohe Schlafeffizienz und konstante morgendliche Leistungsfähigkeit.' }
+        ]
+      },
+
+      // Domäne 3: Schmerzmodulation & Nozizeption
+      {
+        id: 'q5',
+        domainIndex: 2,
+        biomarker: 'Biomarker-Fokus: Deszendierende Schmerzhemmung (PAG / RVM) & CECD',
+        text: 'Wie häufig treten bei dir Spannungsgefühle, Kopfschmerzen/Migräne oder diffuse myofasziale Schmerzen auf?',
+        context: 'In Ethan Russos CECD-Modell gelten Migräne, Fibromyalgie-ähnliche Schmerzsyndrome und erhöhte Schmerzsensitivität als klassische Hinweise auf einen reduzierten Endocannabinoid-Tonus im periaquäduktalen Grau (PAG).',
+        options: [
+          { score: 0, label: 'Sehr häufig (mehrmals pro Woche)', detail: 'Chronische oder wiederkehrende Kopfschmerzen, Nacken-/Rückenspannung oder Ganzkörperschmerz.' },
+          { score: 1, label: 'Regelmäßig (ca. 1x pro Woche)', detail: 'Wiederkehrende Schmerzepisoden, die Alltag oder Konzentration spürbar beeinträchtigen.' },
+          { score: 2, label: 'Gelegentlich (1–3x pro Monat)', detail: 'Vor allem bei Wetterwechsel, Stressspitzen oder langem Sitzen.' },
+          { score: 3, label: 'Selten (< 1x pro Monat)', detail: 'Hohe körperliche Belastbarkeit, nur vereinzelte und rasch abklingende Beschwerden.' },
+          { score: 4, label: 'Nahezu nie', detail: 'Sehr stabile endogene Schmerzmodulation und hohe Reizschwelle.' }
+        ]
+      },
+      {
+        id: 'q6',
+        domainIndex: 2,
+        biomarker: 'Biomarker-Fokus: Periphere Nozizeptoren (CB1 / TRPV1-Interaktion)',
+        text: 'Wie empfindlich reagiert dein Körper auf mechanische, thermische oder sensorische Reize (z. B. Druck, Kälte, grelles Licht, Lärm)?',
+        context: 'Anandamid interagiert nicht nur mit CB1, sondern desensibilisiert auch TRPV1-Rezeptoren (Vanilloid-Rezeptoren), die für Schmerz-, Temperatur- und Reizweiterleitung verantwortlich sind.',
+        options: [
+          { score: 0, label: 'Ausgeprägte Reizüberempfindlichkeit', detail: 'Schnelle sensorische Überflutung durch Licht/Lärm sowie niedrige Druckschmerzschwelle.' },
+          { score: 1, label: 'Deutlich erhöhte Sensitivität', detail: 'Oft unangenehme Reaktion auf Temperaturwechsel, Berührungsdruck oder Umweltreize.' },
+          { score: 2, label: 'Moderate Sensitivität', detail: 'Im Alltag unauffällig, aber bei Erschöpfung spürbar erniedrigte Reizschwelle.' },
+          { score: 3, label: 'Gute Reizfilterung', detail: 'Angemessene sensorische Pufferung ohne schnelle Überstimulation.' },
+          { score: 4, label: 'Sehr hohe Reiz- und Schmerztoleranz', detail: 'Robuste sensorische Filterung und effiziente TRPV1/CB1-Gegenregulation.' }
+        ]
+      },
+
+      // Domäne 4: Enterisches Nervensystem & Darm-Hirn-Achse
+      {
+        id: 'q7',
+        domainIndex: 3,
+        biomarker: 'Biomarker-Fokus: Enterisches CB1-System & Darmmotilität',
+        text: 'Wie stabil reagiert deine Verdauung auf Alltagsstress, Reisen oder unterschiedliche Mahlzeiten?',
+        context: 'CB1-Rezeptoren im enterischen Nervensystem bremsen überschießende Peristaltik und Sekretion. Ein niedriger ECS-Tonus begünstigt Reizdarm-ähnliche Symptome (IBS) unter psychischer Belastung.',
+        options: [
+          { score: 0, label: 'Sehr reaktiv / ausgeprägte IBS-Neigung', detail: 'Häufige Krämpfe, Blähungen oder Wechsel zwischen Durchfall und Verstopfung bei kleinstem Stress.' },
+          { score: 1, label: 'Deutlich stresssensibler Darm', detail: 'Regelmäßige Verdauungsunruhe in belastenden Wochen oder nach bestimmten Speisen.' },
+          { score: 2, label: 'Gelegentliche Schwankungen', detail: 'Meist stabil, aber spürbare Reaktionen bei Reisen oder starkem Termindruck.' },
+          { score: 3, label: 'Überwiegend ruhige, regulierte Motilität', detail: 'Verlässliche Verdauungsfunktion mit guter Toleranz gegenüber Alltagsschwankungen.' },
+          { score: 4, label: 'Sehr robuste Darm-Hirn-Homöostase', detail: 'Beschwerdefreie, ruhige Verdauung auch unter hoher mentaler oder physischer Belastung.' }
+        ]
+      },
+      {
+        id: 'q8',
+        domainIndex: 3,
+        biomarker: 'Biomarker-Fokus: Viszerale Nozizeption & mukosale Barriere (CB2 / PEA)',
+        text: 'Wie häufig verspürst du postprandiales Völlegefühl, viszerales Unbehagen oder Nahrungsmittelunverträglichkeiten?',
+        context: 'Endocannabinoide und verwandte N-Acylethanolamine (wie PEA und OEA) modulieren Mastzellen in der Darmschleimhaut und schützen die Tight Junctions der Darmbarriere.',
+        options: [
+          { score: 0, label: 'Fast täglich Beschwerden', detail: 'Häufiges Druckgefühl, Blähbauch oder Unverträglichkeitsreaktionen nach vielen Mahlzeiten.' },
+          { score: 1, label: 'Mehrmals pro Woche', detail: 'Wiederkehrende viszerale Sensitivität und eingeschränkte Nahrungsmitteltoleranz.' },
+          { score: 2, label: 'Gelegentlich (1–2x pro Woche)', detail: 'Vor allem bei großen, späten oder sehr verarbeiteten Mahlzeiten.' },
+          { score: 3, label: 'Selten', detail: 'Gute Verträglichkeit einer abwechslungsreichen Kost ohne signifikantes Unbehagen.' },
+          { score: 4, label: 'Praktisch nie', detail: 'Hohe mukosale Toleranz und beschwerdefreie Nährstoffverarbeitung.' }
+        ]
+      },
+
+      // Domäne 5: Immunbalance & Entzündungsregulation
+      {
+        id: 'q9',
+        domainIndex: 4,
+        biomarker: 'Biomarker-Fokus: CB2-Rezeptor-Signaling & Zytokin-Balance',
+        text: 'Wie schnell erholt sich dein Körper nach intensiver körperlicher Belastung, Muskelkater oder kleinen Gewebereizungen?',
+        context: 'CB2-Rezeptoren auf Makrophagen und Immunzellen steuern den Wechsel von pro-inflammatorischen Zytokinen hin zur aktiven Entzündungsauflösung (Resolution).',
+        options: [
+          { score: 0, label: 'Stark verzögerte Regeneration', detail: 'Langanhaltender Muskelkater, geschwollene/steife Gelenke oder rasche Erschöpfung nach Training.' },
+          { score: 1, label: 'Eher langsame Erholung', detail: 'Körperliche Belastungen hängen oft mehrere Tage nach.' },
+          { score: 2, label: 'Durchschnittliche Regeneration', detail: 'Normale Erholung bei moderater Belastung, aber längere Pausen nötig nach Spitzen.' },
+          { score: 3, label: 'Zügige und effiziente Erholung', detail: 'Gute muskuläre und systemische Regeneration innerhalb von 24–48 Stunden.' },
+          { score: 4, label: 'Sehr hohe Regenerationskapazität', detail: 'Rasche Entzündungsauflösung und hohe Belastungsverträglichkeit.' }
+        ]
+      },
+      {
+        id: 'q10',
+        domainIndex: 4,
+        biomarker: 'Biomarker-Fokus: Neuroinflammation & periphere Immun-Homöostase',
+        text: 'Wie häufig erlebst du unspezifische Entzündungs- oder Erschöpfungszeichen (z. B. „Brain Fog“, Hautreaktivität, Allergie-Schübe oder Infektanfälligkeit)?',
+        context: 'Ein ausgewogener CB2- und Mikroglia-Tonus verhindert chronische Low-Grade-Inflammation an den Grenzflächen (Haut, Atemwege, ZNS).',
+        options: [
+          { score: 0, label: 'Sehr häufig / chronisch präsent', detail: 'Regelmäßiger Brain Fog, wiederkehrende Haut-/Schleimhautreaktionen oder häufige Infekte.' },
+          { score: 1, label: 'Relativ häufig', detail: 'Mehrmals pro Monat Phasen mentaler Trägheit oder entzündlicher Reaktivität.' },
+          { score: 2, label: 'Saisonal oder stressabhängig', detail: 'Meist stabil, aber anfällig bei Schlafdefizit oder saisonalen Triggern.' },
+          { score: 3, label: 'Selten', detail: 'Stabile Immunabwehr, klares Denken und geringe entzündliche Reaktivität.' },
+          { score: 4, label: 'Sehr selten / hohe Immun-Resilienz', detail: 'Konstante kognitive Klarheit und ausgeglichene Immunantwort.' }
+        ]
+      },
+
+      // Domäne 6: Lebensstil- & Ernährungs-Modulatoren
+      {
+        id: 'q11',
+        domainIndex: 5,
+        biomarker: 'Biomarker-Fokus: Aktivitätsinduzierte AEA-Synthese (NAPE-PLD)',
+        text: 'Wie regelmäßig absolvierst du aerobe Ausdauerbewegung (z. B. zügiges Gehen, Laufen, Radfahren im Zone-2-Bereich ≥ 30 Min.)?',
+        context: 'Studien zeigen, dass moderates aerobes Ausdauertraining (ca. 70–80 % HFmax) die zirkulierenden Anandamid-Spiegel signifikant anhebt ("Runner’s High" über das ECS).',
+        options: [
+          { score: 0, label: 'Fast nie (< 1x pro Woche)', detail: 'Überwiegend sitzender Alltag ohne gezielte aerobe Ausdauerreize.' },
+          { score: 1, label: 'Unregelmäßig (1x pro Woche)', detail: 'Gelegentliche Bewegung, aber kein kontinuierlicher Stimulus für die AEA-Synthese.' },
+          { score: 2, label: 'Moderat (2x pro Woche)', detail: 'Solide Basisaktivität mit regelmäßigem moderatem Pulsanstieg.' },
+          { score: 3, label: 'Regelmäßig (3–4x pro Woche)', detail: 'Kontinuierliche aerobe Aktivität zur natürlichen Tonus-Steigerung.' },
+          { score: 4, label: 'Konsequent (≥ 4–5x pro Woche)', detail: 'Optimale physiologische Aktivierung der endogenen Endocannabinoid-Synthese.' }
+        ]
+      },
+      {
+        id: 'q12',
+        domainIndex: 5,
+        biomarker: 'Biomarker-Fokus: Membran-Phospholipide (Omega-3 DHA/EPA vs. Omega-6 AA)',
+        text: 'Wie ist deine Zufuhr von marinen Omega-3-Fettsäuren (EPA/DHA) sowie polyphenolreichen Lebensmitteln (z. B. dunkler Kakao, grüner Tee, Kräuter/Gewürze) im Verhältnis zu hochverarbeiteten Pflanzenölen?',
+        context: 'Endocannabinoide werden direkt aus Membran-Phospholipiden synthetisiert. Ein starker Omega-6-Überschuss kann zur Desensibilisierung von CB1-Rezeptoren führen, während DHA/EPA und sekundäre Pflanzenstoffe (z. B. Beta-Caryophyllen, Kaempferol) das ECS ausbalancieren.',
+        options: [
+          { score: 0, label: 'Viel Omega-6 / kaum Omega-3 & Polyphenole', detail: 'Häufig Fertigprodukte/Saatenöle, selten fetter Fisch, Algenöl oder polyphenolreiche Kost.' },
+          { score: 1, label: 'Eher unausgewogen', detail: 'Gelegentlich gesunde Fette, aber insgesamt deutlicher Überhang an raffinierten Fetten/Zucker.' },
+          { score: 2, label: 'Ausgewogene Mischkost', detail: 'Bewusster Umgang mit Fetten, gelegentliche Omega-3- und Polyphenol-Quellen.' },
+          { score: 3, label: 'Gezielt ECS-unterstützend', detail: 'Regelmäßige EPA/DHA-Zufuhr, wenig verarbeitete Öle, reichlich Kräuter und Polyphenole.' },
+          { score: 4, label: 'Optimal lipidgefüttert & polyphenolreich', detail: 'Konsequente Omega-3-Balance plus gezielte Phytocannabinoid-/FAAH-Modulatoren in der Kost.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentQuestionIndex = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let radarChartInstance = null;
+    let lastReportMarkdown = '';
+
+    // DOM Referenzen
+    const viewIntro = document.getElementById('view-intro');
+    const viewQuiz = document.getElementById('view-quiz');
+    const viewResults = document.getElementById('view-results');
+
+    const btnStart = document.getElementById('btn-start');
+    const btnDemo = document.getElementById('btn-demo');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnNextLabel = document.getElementById('btn-next-label');
+    const btnRestart = document.getElementById('btn-restart');
+    const btnCopyMarkdown = document.getElementById('btn-copy-markdown');
+
+    // =========================================================================
+    // HELPER: TOAST NOTIFICATION (Kein alert() verwenden!)
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      // Trigger reflow
+      void toast.offsetWidth;
+      toast.classList.remove('translate-y-2', 'opacity-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // NAVIGATION ZWISCHEN VIEWS
+    // =========================================================================
+    function switchView(target) {
+      [viewIntro, viewQuiz, viewResults].forEach(el => el.classList.add('hidden'));
+      target.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // QUIZ RENDERING & INTERAKTION
+    // =========================================================================
+    function renderQuizQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      const domain = DOMAINS[q.domainIndex];
+
+      // Fortschritt aktualisieren
+      const stepNum = currentQuestionIndex + 1;
+      const total = QUESTIONS.length;
+      const pct = Math.round((stepNum / total) * 100);
+
+      document.getElementById('quiz-domain-badge').textContent = `Domäne ${q.domainIndex + 1}/6`;
+      document.getElementById('quiz-domain-title').textContent = domain.fullName;
+      document.getElementById('quiz-step-current').textContent = stepNum;
+      document.getElementById('quiz-step-total').textContent = total;
+      document.getElementById('quiz-percent').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${(stepNum / total) * 100}%`;
+
+      // Domänen-Pills rendern
+      const pillsContainer = document.getElementById('domain-pills');
+      pillsContainer.innerHTML = DOMAINS.map((d, idx) => {
+        const isCurrent = idx === q.domainIndex;
+        const isDone = idx < q.domainIndex || (answers[idx * 2] !== null && answers[idx * 2 + 1] !== null);
+        let bgClass = 'bg-slate-800/70 text-slate-500 border-slate-800';
+        if (isCurrent) bgClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 font-semibold';
+        else if (isDone) bgClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        return `
+          <div class="text-[10px] sm:text-xs font-mono text-center py-1 px-1 rounded border truncate ${bgClass}" title="${d.fullName}">
+            ${d.shortName}
+          </div>
+        `;
+      }).join('');
+
+      // Fragetext & Kontext
+      document.getElementById('quiz-biomarker-tag').textContent = q.biomarker;
+      document.getElementById('quiz-question-text').textContent = q.text;
+      document.getElementById('quiz-question-context').textContent = q.context;
+
+      // Antwortoptionen rendern
+      const optionsContainer = document.getElementById('quiz-options-container');
+      const selectedScore = answers[currentQuestionIndex];
+
+      optionsContainer.innerHTML = q.options.map((opt) => {
+        const isSelected = selectedScore === opt.score;
+        return `
+          <button
+            type="button"
+            data-score="${opt.score}"
+            class="option-card w-full text-left p-4 rounded-xl border ${isSelected ? 'selected' : 'border-slate-800 bg-[#0b1120]'} flex items-start gap-3.5 cursor-pointer"
+          >
+            <div class="mt-0.5 w-6 h-6 rounded-full border flex-shrink-0 flex items-center justify-center font-mono text-xs ${
+              isSelected
+                ? 'border-emerald-400 bg-emerald-500 text-slate-950 font-bold'
+                : 'border-slate-600 text-slate-400'
+            }">
+              ${opt.score + 1}
+            </div>
+            <div class="space-y-1">
+              <div class="text-sm sm:text-base font-medium ${isSelected ? 'text-white' : 'text-slate-200'}">
+                ${opt.label}
+              </div>
+              <div class="text-xs text-slate-400 leading-relaxed">
+                ${opt.detail}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Click-Listener auf Optionen binden
+      optionsContainer.querySelectorAll('.option-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const score = parseInt(btn.getAttribute('data-score'), 10);
+          answers[currentQuestionIndex] = score;
+          renderQuizQuestion();
+
+          // Kurze visuelle Bestätigung, dann sanfter Übergang zur nächsten Frage
+          setTimeout(() => {
+            if (currentQuestionIndex < QUESTIONS.length - 1) {
+              currentQuestionIndex++;
+              renderQuizQuestion();
+            } else {
+              calculateAndShowResults();
+            }
+          }, 240);
+        });
+      });
+
+      // Zurück/Weiter Buttons Status
+      btnPrev.disabled = currentQuestionIndex === 0;
+      btnNext.disabled = answers[currentQuestionIndex] === null;
+      btnNextLabel.textContent = currentQuestionIndex === QUESTIONS.length - 1 ? 'Auswertung anzeigen' : 'Weiter';
+    }
+
+    // =========================================================================
+    // BERECHNUNG DES ECS-TONUS & PHÄNOTYP-MODELLS
+    // =========================================================================
+    function calculateAndShowResults() {
+      // Sicherstellen, dass keine null-Werte vorhanden sind
+      const cleanAnswers = answers.map(v => (v === null ? 2 : v));
+
+      // Domänen-Scores (je 2 Fragen à 0..4 Punkte = max 8 Punkte -> skaliert auf 0..100)
+      const domainScores = DOMAINS.map((domain, dIdx) => {
+        const q1Score = cleanAnswers[dIdx * 2];
+        const q2Score = cleanAnswers[dIdx * 2 + 1];
+        const pct = Math.round(((q1Score + q2Score) / 8) * 100);
+        return {
+          ...domain,
+          score: pct
+        };
+      });
+
+      // Gesamt-Score (Mittelwert aller 6 Domänen, 0..100)
+      const totalScore = Math.round(
+        domainScores.reduce((acc, d) => acc + d.score, 0) / domainScores.length
+      );
+
+      // Standardabweichung zur Erkennung stark fluktuierender Profile
+      const mean = totalScore;
+      const variance = domainScores.reduce((acc, d) => acc + Math.pow(d.score - mean, 2), 0) / domainScores.length;
+      const stdDev = Math.sqrt(variance);
+
+      // Biochemische Proxy-Berechnungen (wissenschaftlich gewichtete Kombinationen)
+      const stressScore = domainScores[0].score;
+      const sleepScore = domainScores[1].score;
+      const painScore = domainScores[2].score;
+      const gutScore = domainScores[3].score;
+      const immuneScore = domainScores[4].score;
+      const lifestyleScore = domainScores[5].score;
+
+      // Geschätzter AEA-Tonus (Stressresilienz + Lebensstil-Synthese + Schmerz)
+      const aeaScore = Math.min(100, Math.max(5, Math.round(stressScore * 0.5 + lifestyleScore * 0.3 + painScore * 0.2)));
+
+      // Geschätzter 2-AG-Tonus (Schlaf + Schmerz + Darm-Motilität)
+      const twoAgScore = Math.min(100, Math.max(5, Math.round(sleepScore * 0.45 + painScore * 0.35 + gutScore * 0.2)));
+
+      // Geschätzte FAAH-Abbauaktivität (invers zu AEA/Stressresilienz: hohe FAAH-Aktivität = schnellerer AEA-Abbau)
+      const faahActivity = Math.min(95, Math.max(12, Math.round(100 - (stressScore * 0.65 + lifestyleScore * 0.35))));
+
+      // CB2-Immun-Resilienz (Immunbalance + Darmbarriere + Lebensstil-Lipide)
+      const cb2Score = Math.min(100, Math.max(5, Math.round(immuneScore * 0.55 + gutScore * 0.25 + lifestyleScore * 0.2)));
+
+      // Phänotyp-Klassifikation bestimmen
+      let phenotype = {};
+      if (totalScore < 42) {
+        phenotype = {
+          badge: 'HYPO-TONUS / CECD-RISIKOPROFIL',
+          title: 'Hypo-Tonus / CECD-Risikoprofil',
+          summary: 'Dein Profil deutet auf einen erniedrigten basalen Endocannabinoid-Tonus hin – ein Muster, das im Rahmen der Clinical Endocannabinoid Deficiency (CECD) mit erhöhter Stressreaktivität, niedrigerer Schmerzschwelle, unruhigem Schlaf und viszeraler Sensitivität assoziiert ist. Gezielte nutritive Substrat- und Enzym-Modulation bietet hier hohes Potenzial.',
+          accentClass: 'border-t-amber-500',
+          badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+          scoreColor: 'text-amber-400',
+          sublabel: 'Erhöhter Bedarf an Homöostase-Pufferung'
+        };
+      } else if (stdDev > 22 && totalScore >= 42 && totalScore < 75) {
+        phenotype = {
+          badge: 'DYNAMISCH-FLUKTUIERENDER TONUS',
+          title: 'Dynamisch-fluktuierender ECS-Tonus',
+          summary: 'Während einzelne Teilbereiche deines Endocannabinoid-Systems bereits gut kompensieren, zeigen sich in spezifischen Achsen deutliche Engpässe. Häufig liegt hierbei eine situativ erhöhte FAAH- oder MAGL-Abbauaktivität vor, die unter Alltagsbelastung zu spürbaren Tonus-Schwankungen führt.',
+          accentClass: 'border-t-cyan-500',
+          badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+          scoreColor: 'text-cyan-400',
+          sublabel: 'Asymmetrische Domänen-Regulation'
+        };
+      } else if (totalScore >= 82 && aeaScore >= 80) {
+        phenotype = {
+          badge: 'HOHER AEA-BASALTONUS / FAAH-LOW-PHÄNOTYP',
+          title: 'Hoher AEA-Basaltonus (FAAH-Low-Phänotyp)',
+          summary: 'Dein Profil zeigt eine außergewöhnlich hohe Stressresilienz, tiefe Regeneration und stabile Homöostase über alle sechs Domänen hinweg. Phänotypisch ähnelt dieses Muster einer reduzierten FAAH-Abbaugeschwindigkeit (wie sie beim FAAH rs324420 A-Allel beobachtet wird), wodurch Anandamid länger an CB1-Rezeptoren aktiv bleibt.',
+          accentClass: 'border-t-emerald-400',
+          badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+          scoreColor: 'text-emerald-400',
+          sublabel: 'Maximale synaptische & vegetative Resilienz'
+        };
+      } else {
+        phenotype = {
+          badge: 'OPTIMALER HOMÖOSTATISCHER TONUS',
+          title: 'Optimaler homöostatischer ECS-Tonus',
+          summary: 'Dein Endocannabinoid-System arbeitet in einem ausgewogenen, regulativen Gleichgewicht. Synthese (NAPE-PLD / DAGL) und Abbau (FAAH / MAGL) sind gut aufeinander abgestimmt, sodass Stressreize, Schlafphasen und Immunprozesse zuverlässig gepuffert werden.',
+          accentClass: 'border-t-emerald-500',
+          badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+          scoreColor: 'text-emerald-400',
+          sublabel: 'Stabile synaptische & periphere Homöostase'
+        };
+      }
+
+      // UI befüllen: Top Card
+      const topCard = document.getElementById('result-top-card');
+      topCard.className = `glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl border-t-4 ${phenotype.accentClass}`;
+
+      const badgeEl = document.getElementById('result-phenotype-badge');
+      badgeEl.className = `inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border ${phenotype.badgeClass}`;
+      badgeEl.textContent = phenotype.badge;
+
+      document.getElementById('result-phenotype-title').textContent = phenotype.title;
+      document.getElementById('result-phenotype-summary').textContent = phenotype.summary;
+
+      const scoreEl = document.getElementById('result-total-score');
+      scoreEl.className = `text-4xl sm:text-5xl font-bold font-mono ${phenotype.scoreColor}`;
+      scoreEl.textContent = totalScore;
+      document.getElementById('result-score-sublabel').textContent = phenotype.sublabel;
+
+      // UI befüllen: Biochemische Indikatoren
+      updateBioIndicator('aea', aeaScore, aeaScore >= 70 ? 'Hoch / Stabil' : aeaScore >= 45 ? 'Moderat' : 'Reduziert');
+      updateBioIndicator('2ag', twoAgScore, twoAgScore >= 70 ? 'Ausgeglichen' : twoAgScore >= 45 ? 'Moderat' : 'Erniedrigt');
+      updateBioIndicator('faah', faahActivity, faahActivity >= 65 ? 'Erhöhter Abbau' : faahActivity >= 40 ? 'Physiologisch' : 'Niedrig (AEA-schonend)');
+      updateBioIndicator('cb2', cb2Score, cb2Score >= 70 ? 'Robust' : cb2Score >= 45 ? 'Moderat' : 'Sensibel');
+
+      // Domänen-Detailkarten rendern (niedrigste Domäne als Engpass hervorheben)
+      const sortedDomains = [...domainScores].sort((a, b) => a.score - b.score);
+      const weakestDomainId = sortedDomains[0].id;
+
+      const breakdownGrid = document.getElementById('domain-breakdown-grid');
+      breakdownGrid.innerHTML = domainScores.map(d => {
+        const isWeakest = d.id === weakestDomainId && d.score < 75;
+        const barColor = d.score >= 70 ? 'bg-emerald-500' : d.score >= 45 ? 'bg-cyan-500' : 'bg-amber-500';
+        return `
+          <div class="bg-[#0b1120] border ${isWeakest ? 'border-amber-500/50' : 'border-slate-800'} rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-slate-200">${d.fullName}</span>
+                <span class="font-mono text-sm font-bold text-white">${d.score}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+                <div class="h-full ${barColor} rounded-full" style="width: ${d.score}%"></div>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">${d.description}</p>
+            </div>
+            ${isWeakest ? `
+              <div class="mt-3 pt-2 border-t border-slate-800/80 text-[11px] font-mono text-amber-400">
+                ⚡ Prioritärer Hebelbereich identifiziert
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Personalisierte Empfehlungen generieren
+      generateRecommendations(domainScores, aeaScore, twoAgScore, faahActivity, cb2Score);
+
+      // Markdown Report für Export vorbereiten
+      buildMarkdownReport(phenotype, totalScore, domainScores, { aeaScore, twoAgScore, faahActivity, cb2Score });
+
+      // View wechseln & Radar Chart zeichnen
+      switchView(viewResults);
+      renderRadarChart(domainScores);
+    }
+
+    function updateBioIndicator(key, value, statusLabel) {
+      document.getElementById(`bio-${key}-val`).textContent = `${value}% · ${statusLabel}`;
+      document.getElementById(`bio-${key}-bar`).style.width = `${value}%`;
+    }
+
+    function generateRecommendations(domainScores, aeaScore, twoAgScore, faahActivity, cb2Score) {
+      const nutritionList = document.getElementById('rec-nutrition-list');
+      const lifestyleList = document.getElementById('rec-lifestyle-list');
+
+      const nutItems = [];
+      const lifeItems = [];
+
+      // Ernährungsempfehlungen (verknüpft mit ECS Food Atlas Konzepten)
+      nutItems.push(`
+        <li class="flex items-start gap-2.5">
+          <span class="text-emerald-400 font-bold mt-0.5">•</span>
+          <span><strong>Omega-3-Membran-Optimierung (EPA & DHA):</strong> Sichert die strukturelle Integrität der CB1-Rezeptoren und verhindert deren Desensibilisierung durch übermäßige Arachidonsäure-Kaskaden.</span>
+        </li>
+      `);
+
+      if (faahActivity >= 50 || aeaScore < 65) {
+        nutItems.push(`
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span><strong>Natürliche FAAH-Modulatoren:</strong> Flavonoide wie <em>Kaempferol</em> (Grünkohl, Kapern, Brokkoli) und <em>Quercetin</em> sowie N-Acylethanolamine aus hochwertigem <strong>Rohkakao (≥ 85 %)</strong> verlangsamen den Anandamid-Abbau.</span>
+          </li>
+        `);
+      }
+
+      if (cb2Score < 70 || domainScores[3].score < 65 || domainScores[4].score < 65) {
+        nutItems.push(`
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span><strong>Direkte CB2-Agonisten aus Gewürzen:</strong> <em>Beta-Caryophyllen</em> (schwarzer Pfeffer, Nelken, Oregano, Rosmarin) aktiviert selektiv CB2-Rezeptoren ohne psychoaktive CB1-Wirkung und stärkt die Darm- und Immun-Homöostase.</span>
+          </li>
+        `);
+      } else {
+        nutItems.push(`
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span><strong>Endocannabinoidom-Synergie (PEA / OEA):</strong> Olivenöl (Ölsäure als Vorstufe für Oleoylethanolamid, OEA) unterstützt PPAR-α-Signalwege und langfristige metabolische Sättigung.</span>
+          </li>
+        `);
+      }
+
+      // Lebensstil-Protokolle
+      if (domainScores[5].score < 70 || aeaScore < 70) {
+        lifeItems.push(`
+          <li class="flex items-start gap-2.5">
+            <span class="text-cyan-400 font-bold mt-0.5">•</span>
+            <span><strong>Zone-2-Ausdauerprotokoll (30–45 Min., 3x/Woche):</strong> Moderates aerobes Training bei ca. 70–80 % der maximalen Herzfrequenz stimuliert die NAPE-PLD-Aktivität und hebt den zirkulierenden Anandamid-Spiegel messbar an.</span>
+          </li>
+        `);
+      }
+
+      if (domainScores[1].score < 70 || twoAgScore < 65) {
+        lifeItems.push(`
+          <li class="flex items-start gap-2.5">
+            <span class="text-cyan-400 font-bold mt-0.5">•</span>
+            <span><strong>Zirkadiane 2-AG-Synchronisation:</strong> Konsequentes Morgenlicht (15 Min. Tageslicht) und Reduktion blauer Wellenlängen 90 Min. vor dem Schlafen stabilisieren den nächtlichen 2-AG- und Melatonin-Anstieg.</span>
+          </li>
+        `);
+      }
+
+      lifeItems.push(`
+        <li class="flex items-start gap-2.5">
+          <span class="text-cyan-400 font-bold mt-0.5">•</span>
+          <span><strong>Kontrollierte Thermoregulation & Vagus-Stimulation:</strong> Kurze Kältereize (30–90 Sek. kaltes Abduschen) oder verlängerte Ausatmung (4-7-8-Atmung) dämpfen die CRH-vermittelte FAAH-Aktivierung und fördern die vegetative Erholung.</span>
+        </li>
+      `);
+
+      nutritionList.innerHTML = nutItems.join('');
+      lifestyleList.innerHTML = lifeItems.join('');
+    }
+
+    function renderRadarChart(domainScores) {
+      const ctx = document.getElementById('ecsRadarChart').getContext('2d');
+
+      if (radarChartInstance) {
+        radarChartInstance.destroy();
+      }
+
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: domainScores.map(d => d.shortName),
+          datasets: [{
+            label: 'ECS Homöostase-Index (%)',
+            data: domainScores.map(d => d.score),
+            backgroundColor: 'rgba(16, 185, 129, 0.20)',
+            borderColor: '#10b981',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#06b6d4',
+            pointBorderColor: '#090d16',
+            pointBorderWidth: 2,
+            pointRadius: 4.5,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: {
+                stepSize: 25,
+                color: '#64748b',
+                backdropColor: 'transparent',
+                font: { family: 'JetBrains Mono', size: 10 }
+              },
+              grid: {
+                color: 'rgba(148, 163, 184, 0.14)'
+              },
+              angleLines: {
+                color: 'rgba(148, 163, 184, 0.14)'
+              },
+              pointLabels: {
+                color: '#cbd5e1',
+                font: { family: 'Inter', size: 11, weight: '500' }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleColor: '#f8fafc',
+              bodyColor: '#10b981',
+              borderColor: '#1e293b',
+              borderWidth: 1,
+              padding: 10,
+              displayColors: false,
+              callbacks: {
+                label: (context) => `Domänen-Score: ${context.raw} / 100`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // MARKDOWN EXPORT & CLIPBOARD (mit Fallback ohne navigator.clipboard Fehler)
+    // =========================================================================
+    function buildMarkdownReport(phenotype, totalScore, domainScores, bio) {
+      const dateStr = new Date().toLocaleDateString('de-DE');
+      const domainLines = domainScores
+        .map(d => `- **${d.fullName}:** ${d.score} / 100`)
+        .join('\n');
+
+      lastReportMarkdown = [
+        `# ECS Tonus-Check & Phänotyp-Profil (${dateStr})`,
+        `Quelle: Marcel Molitor – Endocannabinoid-System Forschung (https://marcelmolitor.github.io/)`,
+        ``,
+        `## Gesamtergebnis`,
+        `- **ECS-Tonus-Index:** ${totalScore} / 100`,
+        `- **Phänotyp-Klassifikation:** ${phenotype.title}`,
+        `- **Einordnung:** ${phenotype.summary}`,
+        ``,
+        `## Biochemische Modell-Schätzung (Proxy-Indikatoren)`,
+        `- **Geschätzter AEA-Tonus (Anandamid):** ${bio.aeaScore}%`,
+        `- **Geschätzter 2-AG-Tonus:** ${bio.twoAgScore}%`,
+        `- **Geschätzte FAAH-Abbauaktivität:** ${bio.faahActivity}%`,
+        `- **CB2-Immun-Resilienz:** ${bio.cb2Score}%`,
+        ``,
+        `## Domänen-Aufschlüsselung`,
+        domainLines,
+        ``,
+        `> *Hinweis: Wissenschaftliches Selbst-Assessment auf Basis des CECD-Modells. Kein medizinisches Diagnoseinstrument.*`
+      ].join('\n');
+    }
+
+    function copyTextToClipboard(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.top = '-9999px';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast('Ergebnis-Profil als Markdown in die Zwischenablage kopiert!');
+        } else {
+          showToast('Kopieren nicht möglich – bitte manuell markieren.');
+        }
+      } catch (err) {
+        showToast('Fehler beim Zugriff auf die Zwischenablage.');
+      }
+
+      document.body.removeChild(textArea);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    btnStart.addEventListener('click', () => {
+      currentQuestionIndex = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      switchView(viewQuiz);
+      renderQuizQuestion();
+    });
+
+    btnDemo.addEventListener('click', () => {
+      // Realistisches Beispielprofil (leicht reduzierter Stress-/Schlaf-Tonus, gute Immunbalance)
+      answers = [2, 1, 2, 2, 3, 2, 3, 3, 3, 4, 2, 3];
+      calculateAndShowResults();
+      showToast('Beispiel-Auswertung geladen.');
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuizQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (answers[currentQuestionIndex] === null) return;
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        currentQuestionIndex++;
+        renderQuizQuestion();
+      } else {
+        calculateAndShowResults();
+      }
+    });
+
+    btnRestart.addEventListener('click', () => {
+      currentQuestionIndex = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      switchView(viewIntro);
+    });
+
+    btnCopyMarkdown.addEventListener('click', () => {
+      if (lastReportMarkdown) {
+        copyTextToClipboard(lastReportMarkdown);
+      }
+    });
+  </script>
+</body>
+</html>
