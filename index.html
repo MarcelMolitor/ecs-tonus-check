@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de" class="dark">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ECS Tonus-Check – Selbstreflexion | MOLITOR Research</title>
-  <meta name="theme-color" content="#0B1628">
+  <meta name="theme-color" content="#142c46">
   <link rel="icon" type="image/svg+xml" href="/molitor-logo.svg?v=1">
   <link rel="canonical" href="https://marcelmolitor.github.io/ecs-tonus-check/">
   <meta name="description" content="Exploratives Lernangebot zum Endocannabinoid-System mit zwölf Fragen und sechs Bereichen. Nicht klinisch validiert; keine Messung des ECS-Tonus." />
@@ -40,120 +40,52 @@
   <!-- Chart.js via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-  <style>
-    body {
-      background-color: #090d16;
-      color: #f1f5f9;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.06) 0%, transparent 45%);
-      min-height: 100vh;
-    }
-
-    .glass-panel {
-      background: rgba(17, 24, 39, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid #1e293b;
-    }
-
-    .option-card {
-      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .option-card:hover {
-      border-color: rgba(6, 182, 212, 0.5);
-      background-color: #161f33;
-      transform: translateY(-1px);
-    }
-
-    .option-card.selected {
-      border-color: #10b981;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.08));
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
-    }
-
-    .fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090d16;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-  </style>
-<style id="molitor-support-style">.molitor-support-banner{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:12px 16px;margin:12px auto;width:calc(100% - 24px);max-width:1180px;border:1px solid #ffc857;border-radius:10px;background:#112936;color:#fff;font:500 14px/1.5 system-ui,sans-serif}.molitor-support-banner .molitor-support-cta,.molitor-support-cta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;gap:8px;border:2px solid #ffc857;border-radius:8px;background:#ffc857;color:#182b3c!important;font:800 16px/1.3 system-ui,sans-serif;text-decoration:none!important;text-align:center;box-shadow:0 3px 10px #11293620}.molitor-support-cta:hover{background:#ffe09a;border-color:#ffe09a}.molitor-support-cta:focus-visible{outline:3px solid #1976d2;outline-offset:3px}@media(max-width:480px){.molitor-support-banner .molitor-support-cta{width:100%}.molitor-support-banner{text-align:center}}</style><style id="molitor-orbit-tonus-v1">
-:root{color-scheme:dark;--space:#0B1628;--blue:#2563EB;--cyan:#38BDF8;--cloud:#F8FAFC;--gold:#D4AF69;--surface:#14243a;--line:#30435c}
-body{background:var(--space);color:var(--cloud);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
-.molitor-header{position:sticky;top:0;z-index:40;background:#0B1628;border-bottom:1px solid var(--line)}
-.molitor-nav{max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:20px;justify-content:space-between}
-.molitor-brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;color:var(--cloud);text-decoration:none}
-.molitor-brand strong,.molitor-brand small{display:block;line-height:1.15}.molitor-brand strong{letter-spacing:.11em;font-size:16px}.molitor-brand small{letter-spacing:.2em;color:#a8bed6;font-size:10px;margin-top:3px}
-.molitor-navlinks{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.molitor-navlinks a{display:inline-flex;align-items:center;padding:8px 11px;min-height:44px;border-radius:10px;font-size:14px;color:#dbeafe;text-decoration:none}.molitor-navlinks a:hover,.molitor-navlinks a[aria-current=page]{background:#1c3556;color:white}
-.molitor-context{margin-bottom:16px;display:flex;flex-direction:column;gap:3px}.molitor-context span{color:var(--cyan);font-size:11px;letter-spacing:.12em;font-weight:650}.molitor-context strong{font-size:20px}
-.molitor-notice{margin:0 0 24px;padding:14px 18px;border:1px solid #6f5934;border-left:4px solid var(--gold);border-radius:12px;background:#201e22;color:#e8dfd1;font-size:14px}.molitor-notice strong{color:#f5dc9b}.molitor-notice p{margin:4px 0 0}
-.glass-panel{background:var(--surface);backdrop-filter:none;border-color:var(--line);border-radius:16px;box-shadow:none}.molitor-accent{color:#93c5fd}.option-card:hover{border-color:var(--cyan);background:#1c3556;transform:none}.option-card.selected{border-color:#60a5fa;background:#1b365a;box-shadow:0 0 0 1px #60a5fa}
-#btn-start,#btn-next{background:var(--blue)!important;color:white!important;border-radius:10px;box-shadow:none}#btn-start:hover,#btn-next:hover{background:#1d4ed8!important}
-#quiz-progress-bar{background:var(--blue)!important}
-button,main a.inline-flex,footer a{min-height:44px}button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.molitor-support-banner{margin:28px 0 0;width:100%;border-color:#826b46;background:#17263a}.molitor-support-cta{background:var(--gold);border-color:var(--gold);color:#182b3c!important}
-footer{background:var(--space)!important}footer a{display:inline-flex;align-items:center}
-#toast{max-width:calc(100vw - 32px);right:16px}#domain-pills>div{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
-@media(max-width:720px){.molitor-nav{padding:10px 16px;gap:8px;align-items:flex-start;flex-direction:column}.molitor-navlinks{gap:0 4px}.molitor-navlinks a{font-size:12px;padding:5px 8px}.molitor-header{position:static}#domain-pills{grid-template-columns:repeat(3,minmax(0,1fr))}#view-intro .grid.grid-cols-2{grid-template-columns:1fr}#view-results .flex.items-center.justify-between{flex-wrap:wrap;gap:6px}main{overflow-wrap:anywhere}.molitor-notice{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style><style id="molitor-polish-v2">
-.molitor-navlinks a[aria-current=page]{box-shadow:inset 0 -2px #38BDF8}.molitor-brand img{flex:none}
-#view-intro h1{max-width:24ch;line-height:1.16}#view-intro .glass-panel,#view-quiz .glass-panel,#view-results .glass-panel{min-width:0}
-#view-intro .glass-panel>p{font-size:clamp(.95rem,2vw,1.05rem);line-height:1.75}
-#view-quiz .option-card{min-height:64px}#view-quiz .option-card>div:last-child{min-width:0}
-#view-results canvas{max-width:100%}.molitor-notice p{max-width:92ch}
-#view-results .text-slate-500,#view-quiz .text-slate-500{color:#a1b2c8}
-.molitor-skip{position:absolute;left:12px;top:-100px;z-index:60;padding:12px;background:#2563EB;color:white;border-radius:8px}.molitor-skip:focus{top:12px}
-.molitor-method{border:1px solid #30435c;border-radius:16px;background:#14243a;padding:16px 20px;margin-top:24px;color:#dbeafe;font-size:14px}.molitor-method summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}.molitor-method p{margin:8px 0;line-height:1.65}
-@media(max-width:480px){.molitor-navlinks{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.molitor-navlinks a{justify-content:center;text-align:center;padding:5px 3px}.molitor-context strong{font-size:17px}#view-intro .glass-panel,#view-quiz .glass-panel,#view-results .glass-panel{padding:16px}#view-quiz .option-card{padding:12px;gap:10px}#view-results .min-w-\\[200px\\]{min-width:0}footer .flex.items-center{flex-wrap:wrap;justify-content:center}}
+  
+<link rel="stylesheet" href="/assets/molitor-corporate-design-v2.css?v=2">
+<style id="tonus-research-corporate-v3">
+:root{color-scheme:light;--mr-ink:#142c46;--mr-muted:#455b73;--mr-blue:#0755a4;--mr-accent:#176e68;--mr-surface:#fff;--mr-paper:#f4f7fb;--mr-line:#ccd9e8;--mr-radius:16px;--mr-shadow:0 3px 18px rgba(20,44,70,.06)}
+*{box-sizing:border-box}html{background:var(--mr-paper);scroll-padding-top:145px}body.mr-tonus{margin:0;min-height:100vh;background:radial-gradient(ellipse at 86% 0%,#e4edfb 0,transparent 36rem),#f5f8fc;color:var(--mr-ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+body>header{position:sticky;top:0;z-index:40;background:white;border-top:3px solid var(--mr-blue);border-bottom:1px solid var(--mr-line);box-shadow:var(--mr-shadow);padding:10px 0}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px}.nav>.logo{grid-column:1;grid-row:1;color:var(--mr-ink);text-decoration:none;min-height:44px;width:fit-content}.logo img{flex:none}.molitor-brand-lockup{display:flex;flex-direction:column;gap:3px}.molitor-brand-lockup strong{font-size:19px;font-weight:800;letter-spacing:.135em;line-height:1.1}.molitor-brand-lockup small{font-size:10px;letter-spacing:.13em;color:var(--mr-muted);font-weight:650}
+.nav>.support-link{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;background:var(--mr-blue);color:white;border-radius:9px;font-size:14px;font-weight:700;gap:6px}
+.navlinks{grid-column:1/-1;grid-row:2;display:flex;gap:4px 12px;flex-wrap:wrap;border-top:1px solid var(--mr-line);padding-top:4px}.navlinks a{color:var(--mr-ink);display:inline-flex;align-items:center;min-height:44px;padding:5px 8px;font-size:14px;font-weight:650;white-space:nowrap;border-radius:8px}.navlinks a:hover{color:var(--mr-blue);background:#eaf2fc}.navlinks a[data-language-fallback]{border:1px solid #c4d7ed;background:#eaf2fc;color:#124e92}
+#molitor-mobile-menu{display:none;min-height:44px;padding:8px 12px;border:1px solid #c4d7ed;border-radius:10px;background:white;color:var(--mr-ink);font-weight:650}
+main.wrap{padding-block:24px 40px;min-width:0}main [id]{scroll-margin-top:145px}.molitor-context{margin-bottom:16px;display:flex;flex-direction:column;gap:3px}.molitor-context span{color:var(--mr-blue);font-size:11px;letter-spacing:.12em;font-weight:750}.molitor-context strong{font-size:20px}
+.molitor-notice{margin:0 0 24px;padding:14px 18px;border:1px solid #d5c6a9;border-left:4px solid #b68b41;border-radius:12px;background:#fffaf0;color:#624a25;font-size:14px}.molitor-notice strong{color:#624a25}.molitor-notice p{margin:4px 0 0;max-width:92ch}
+.glass-panel{background:white;border:1px solid var(--mr-line);border-radius:var(--mr-radius);box-shadow:var(--mr-shadow)!important;min-width:0;backdrop-filter:none}
+#view-intro>.glass-panel{background:linear-gradient(115deg,#fff 18%,#edf4fc 100%);padding:clamp(20px,4vw,42px)}
+#view-intro h1{font-size:clamp(31px,4.5vw,56px);font-weight:760;color:var(--mr-ink);line-height:1.14;letter-spacing:-.035em;max-width:27ch;text-wrap:balance}.molitor-accent{color:var(--mr-blue)}#view-intro .glass-panel>p{font-size:clamp(15px,1.4vw,17px);color:var(--mr-muted);line-height:1.72;max-width:75ch}#view-intro .blur-3xl{display:none}
+#view-quiz .option-card{min-height:64px;background:#f8fafd;border-color:var(--mr-line);transition:background .15s,border-color .15s}#view-quiz .option-card:hover{background:#edf4fc;border-color:#86add4}#view-quiz .option-card.selected{background:#eaf2fc;border-color:#1767bd;box-shadow:0 0 0 1px #1767bd}#view-quiz .option-card.selected>div:first-child{background:#0755a4;color:white;border-color:#0755a4}#view-quiz .option-card>div:last-child{min-width:0}
+#btn-start,#btn-next{background:var(--mr-blue)!important;color:white!important;border-radius:9px;box-shadow:none}#btn-start:hover,#btn-next:hover{background:#143e70!important}#quiz-progress-bar{background:#1767bd!important}#btn-demo,#btn-prev,#btn-restart{background:white;border-color:#b6c9df;color:#124e92}#btn-demo:hover,#btn-prev:hover,#btn-restart:hover{background:#edf4fc}#btn-copy-markdown{background:#eaf2fc;border-color:#b6c9df;color:#124e92}
+#result-top-card.border-t-4{border-top-width:4px}#result-top-card.border-t-amber-500{border-top-color:#b45309}#result-top-card.border-t-cyan-500{border-top-color:#1767bd}#result-top-card.border-t-emerald-500,#result-top-card.border-t-emerald-400{border-top-color:#176e68}#view-results canvas{max-width:100%}#view-results h2,#view-results h3,#view-quiz h2{color:var(--mr-ink);letter-spacing:-.025em}
+button,main a.inline-flex,footer a{min-height:44px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1767bd;outline-offset:3px}
+#domain-pills>div{white-space:normal;overflow-wrap:anywhere;line-height:1.25}#toast{max-width:calc(100vw - 32px);right:16px}
+.molitor-method{border:1px solid var(--mr-line);border-radius:16px;background:white;padding:16px 20px;margin-top:16px;color:var(--mr-muted);font-size:14px}.molitor-method summary{cursor:pointer;font-weight:650;min-height:44px;align-content:center;color:var(--mr-ink)}.molitor-method p{margin:8px 0;line-height:1.65}
+.molitor-support-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 0;padding:16px 20px;border:1px solid var(--mr-line);border-radius:16px;background:white;color:var(--mr-muted);font-size:14px}.molitor-support-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:9px;background:var(--mr-blue);color:white;font-weight:700;text-decoration:none;gap:8px}
+.molitor-skip{position:absolute;left:12px;top:-100px;z-index:60;padding:12px;background:var(--mr-blue);color:white;border-radius:8px}.molitor-skip:focus{top:12px}
+.tonus-footer{background:white;border-top:1px solid var(--mr-line);color:var(--mr-muted);padding:24px 0;font-size:14px}.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px}.footer-grid strong{font-size:20px;letter-spacing:.14em;color:var(--mr-ink)}.footer-grid h2{font-size:14px;font-weight:750;color:var(--mr-ink);margin-bottom:4px}.footer-grid nav{display:flex;flex-direction:column;align-items:flex-start}.footer-grid a,.footer-bottom a{display:inline-flex;align-items:center;color:var(--mr-blue);text-underline-offset:3px}.footer-grid a:hover{text-decoration:underline}.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid var(--mr-line);margin-top:16px;padding-top:12px}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}body>header{padding:8px 0}.nav{gap:6px 8px}.nav>.support-link{font-size:12px;padding:6px 10px}.nav #molitor-mobile-menu:not([hidden]){display:inline-flex;grid-column:1;grid-row:2;justify-self:start;align-items:center;gap:6px}.navlinks{grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.navlinks[data-collapsed="true"]{display:none}.navlinks a{font-size:13px;white-space:normal;overflow-wrap:anywhere}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}main.wrap{padding-block:16px 28px}#domain-pills{grid-template-columns:repeat(3,minmax(0,1fr))}#view-intro .grid.grid-cols-2{grid-template-columns:1fr}#view-results .flex.items-center.justify-between{flex-wrap:wrap;gap:6px}main{overflow-wrap:anywhere}}
+@media(max-width:480px){#view-intro .glass-panel,#view-quiz .glass-panel,#view-results .glass-panel{padding:16px}#view-quiz .option-card{padding:12px;gap:10px}.footer-grid{grid-template-columns:1fr}.molitor-support-cta{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}[hidden]{display:none!important}.hidden{display:none!important}
 </style></head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 flex flex-col">
+<body class="mr-tonus antialiased selection:bg-blue-100 selection:text-blue-900 flex flex-col">
 
   <a class="molitor-skip" href="#main-content">Zum Inhalt springen</a>
   <!-- Toast Benachrichtigung (für Zwischenspeicherung & Kopieren ohne alert()) -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
-    <div class="bg-slate-900 border border-emerald-500/50 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+    <div class="bg-white border border-emerald-500/50 text-slate-900 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
       <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
       <span id="toast-message">Aktion erfolgreich ausgeführt.</span>
     </div>
   </div>
 
   <!-- Top Navigation & Header -->
-  <header class="molitor-header">
-    <nav class="molitor-nav" aria-label="Hauptnavigation">
-      <a class="molitor-brand" href="/de.html" aria-label="MOLITOR Research – Startseite"><img src="/molitor-logo.svg" width="36" height="36" alt=""><span><strong>MOLITOR</strong><small>RESEARCH</small></span></a>
-      <div class="molitor-navlinks">
-        <a href="/de.html">Startseite</a>
-        <a href="/research-notes/?lang=de">Forschung</a>
-        <a href="/ecs-wissensatlas/">Wissensatlas</a>
-        <a href="/ecs-food-atlas/">Food Atlas</a>
-        <a href="/ecs-tonus-check/" aria-current="page">Tonus Check</a>
-      </div>
-    </nav>
-  </header>
+  <header><nav class="wrap nav" aria-label="Hauptnavigation"><a class="logo" href="/de.html" style="display:inline-flex;align-items:center;gap:10px"><img src="/molitor-logo.svg" width="36" height="36" alt=""><span class="molitor-brand-lockup"><strong>MOLITOR</strong><small>RESEARCH</small></span></a><button type="button" id="molitor-mobile-menu" aria-expanded="false" aria-controls="molitor-main-navlinks" hidden>Menü <span aria-hidden="true">☰</span></button><div class="navlinks" id="molitor-main-navlinks"><a href="/research-notes/?lang=de">Forschungsprojekte</a><a href="/research-fields/data-de.html">Forschungsdaten</a><a href="/de.html#ecs-news">Forschungsradar</a><a href="/ecs-wissensatlas/">Wissen</a><a href="/research-notes/publications-de.html">Publikationen</a><a href="/ueber-mich/">Über mich</a><a href="/archiv/de.html">Archiv</a><a data-language-fallback href="/" lang="en" hreflang="en" aria-label="Englische Hauptwebsite">EN · Home</a></div><a class="support-link" aria-label="Projekte unterstützen" href="#unterstuetzen"><span aria-hidden="true">♡</span> Unterstützen</a></nav></header>
 
   <!-- Hauptinhalt -->
-  <noscript><p style="padding:20px;color:white">Der interaktive Fragebogen benötigt JavaScript.</p></noscript>
-  <main id="main-content" tabindex="-1" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10"><div class="molitor-context"><span>WISSEN &amp; INTERAKTIVE LERNANGEBOTE</span><strong>ECS Tonus Check</strong></div>
+  <noscript><p style="padding:20px;color:#142c46">Der interaktive Fragebogen benötigt JavaScript.</p></noscript>
+  <main id="main-content" tabindex="-1" class="wrap flex-grow"><div class="molitor-context"><span>WISSEN &amp; INTERAKTIVE LERNANGEBOTE</span><strong>ECS Tonus Check</strong></div>
     <aside class="molitor-notice" aria-label="Wissenschaftliche Einordnung"><strong>Exploratives Lernangebot · nicht klinisch validiert</strong><p>Die Fragen erfassen subjektive Erfahrungen. Der Score und die Modellindizes messen weder Anandamid (AEA), 2-AG, FAAH noch CB2. Sie erlauben keine Diagnose, genetische Zuordnung oder Therapieentscheidung. Bei Beschwerden ist eine medizinische Abklärung sinnvoll.</p></aside>
 
     <!-- ===================================================================== -->
@@ -164,78 +96,78 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
         <!-- Subtiles Dekor-Grid -->
         <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 text-xs font-mono mb-5">
           <span>EXPLORATIVES LERNANGEBOT</span>
           <span>•</span>
           <span>6 BIOLOGISCHE DOMÄNEN</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight mb-4">
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-4">
           ECS Tonus Check <span class="molitor-accent">– dein Selbstreflexionsprofil</span>
         </h1>
 
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-8">
-          Der <strong class="text-white font-semibold">Endocannabinoid-Tonus</strong> beschreibt die funktionale Gesamtaktivität deines Endocannabinoid-Systems (ECS). Er ergibt sich aus dem dynamischen Gleichgewicht zwischen der Synthese der endogenen Liganden <span class="text-emerald-400 font-medium">Anandamid (AEA)</span> und <span class="text-cyan-400 font-medium">2-Arachidonoylglycerol (2-AG)</span>, der Rezeptordichte (<span class="text-cyan-400 font-mono text-xs">CB1 / CB2</span>) sowie der Abbaugeschwindigkeit durch die Enzyme <span class="text-amber-400 font-mono text-xs">FAAH</span> und <span class="text-amber-400 font-mono text-xs">MAGL</span>. Nach dem Konzept des <em>Clinical Endocannabinoid Deficiency (CECD)</em> von Dr. Ethan Russo kann ein dauerhaft reduzierter Basaltonus die Stressresilienz, Schlafarchitektur, Schmerzverarbeitung und viszerale Homöostase beeinträchtigen.
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-3xl mb-8">
+          Der <strong class="text-slate-900 font-semibold">Endocannabinoid-Tonus</strong> beschreibt die funktionale Gesamtaktivität deines Endocannabinoid-Systems (ECS). Er ergibt sich aus dem dynamischen Gleichgewicht zwischen der Synthese der endogenen Liganden <span class="text-emerald-800 font-medium">Anandamid (AEA)</span> und <span class="text-blue-800 font-medium">2-Arachidonoylglycerol (2-AG)</span>, der Rezeptordichte (<span class="text-blue-800 font-mono text-xs">CB1 / CB2</span>) sowie der Abbaugeschwindigkeit durch die Enzyme <span class="text-amber-800 font-mono text-xs">FAAH</span> und <span class="text-amber-800 font-mono text-xs">MAGL</span>. Nach dem Konzept des <em>Clinical Endocannabinoid Deficiency (CECD)</em> von Dr. Ethan Russo kann ein dauerhaft reduzierter Basaltonus die Stressresilienz, Schlafarchitektur, Schmerzverarbeitung und viszerale Homöostase beeinträchtigen.
         </p>
 
         <!-- Biochemische Säulen Karten -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Liganden-Tonus</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">AEA & 2-AG</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-emerald-800">Liganden-Tonus</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-800 border border-emerald-500/20">AEA & 2-AG</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
+            <p class="text-xs text-slate-600 leading-relaxed">
               <strong>Anandamid</strong> puffert akute Stressreaktionen & Stimmung; <strong>2-AG</strong> steuert als retrograder Neurotransmitter die synaptische Plastizität, Schlafphasen und Nozizeption.
             </p>
           </div>
 
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Rezeptor-System</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">CB1 & CB2</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-blue-800">Rezeptor-System</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-blue-800 border border-cyan-500/20">CB1 & CB2</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
+            <p class="text-xs text-slate-600 leading-relaxed">
               <strong>CB1</strong> dominiert im ZNS und enterischen Nervensystem; <strong>CB2</strong> reguliert Immunzellen, Mikroglia und die Auflösung stiller Entzündungsprozesse.
             </p>
           </div>
 
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Enzym-Kinetik</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">FAAH & MAGL</span>
+              <span class="text-xs font-mono uppercase tracking-wider text-amber-800">Enzym-Kinetik</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/10 text-amber-800 border border-amber-500/20">FAAH & MAGL</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
+            <p class="text-xs text-slate-600 leading-relaxed">
               <strong>FAAH</strong> hydrolysiert Anandamid (beeinflusst durch den Polymorphismus <em>rs324420</em>), während <strong>MAGL</strong> den 2-AG-Spiegel zeitlich präzise begrenzt.
             </p>
           </div>
         </div>
 
         <!-- 6 Domänen Vorschau -->
-        <div class="border-t border-slate-800 pt-6 mb-8">
-          <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Erfasste Funktionsdomänen (12 Fragen · ca. 3 Minuten)</h2>
+        <div class="border-t border-slate-200 pt-6 mb-8">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-slate-600 mb-3">Erfasste Funktionsdomänen (12 Fragen · ca. 3 Minuten)</h2>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-700">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span>1. Stressresilienz & HPA-Achse</span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-700">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
               <span>2. Schlaf & Zirkadianik</span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-700">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
               <span>3. Schmerzmodulation</span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-700">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span>4. Darm-Hirn-Achse (ENS)</span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-700">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
               <span>5. Immunbalance & CB2</span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-lg text-slate-300">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-slate-700">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
               <span>6. Lebensstil & Lipide</span>
             </div>
@@ -244,7 +176,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
 
         <!-- Action Buttons -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          <button id="btn-start" type="button" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+          <button id="btn-start" type="button" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-700 hover:to-blue-700 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-blue-500/10 transition-all cursor-pointer">
             <span>Selbstreflexion starten</span>
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -252,8 +184,8 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
             </svg>
           </button>
 
-          <button id="btn-demo" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
-            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button id="btn-demo" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-blue-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
             </svg>
             <span>Beispiel-Auswertung ansehen</span>
@@ -270,22 +202,22 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
       <div class="glass-panel rounded-2xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2.5">
-            <span id="quiz-domain-badge" class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <span id="quiz-domain-badge" class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-500/15 text-emerald-800 border border-emerald-500/30">
               Domäne 1/6
             </span>
-            <span id="quiz-domain-title" class="text-sm font-semibold text-slate-200">
+            <span id="quiz-domain-title" class="text-sm font-semibold text-slate-800">
               Stressresilienz & HPA-Achse
             </span>
           </div>
-          <div class="text-xs font-mono text-slate-400">
-            Frage <span id="quiz-step-current" class="text-white font-semibold">1</span> von <span id="quiz-step-total">12</span>
+          <div class="text-xs font-mono text-slate-600">
+            Frage <span id="quiz-step-current" class="text-slate-900 font-semibold">1</span> von <span id="quiz-step-total">12</span>
             (<span id="quiz-percent">0%</span>)
           </div>
         </div>
 
         <!-- Progress Bar -->
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-          <div id="quiz-progress-bar" role="progressbar" aria-label="Beantwortete Fragen" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" class="h-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-emerald-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" role="progressbar" aria-label="Beantwortete Fragen" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" class="h-full bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
         </div>
 
         <!-- Domänen-Step-Indikatoren -->
@@ -297,7 +229,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
       <!-- Fragen-Karte -->
       <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl">
         <div class="mb-6">
-          <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-2">
+          <div class="flex items-center gap-2 text-xs font-mono text-blue-800 mb-2">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 16v-4"></path>
@@ -305,10 +237,10 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
             </svg>
             <span id="quiz-biomarker-tag">Forschungskontext: Cortisol-Rückkopplung & Anandamid (AEA)</span>
           </div>
-          <h2 id="quiz-question-text" tabindex="-1" class="text-lg sm:text-2xl font-semibold text-white leading-snug mb-2">
+          <h2 id="quiz-question-text" tabindex="-1" class="text-lg sm:text-2xl font-semibold text-slate-900 leading-snug mb-2">
             Fragetext wird geladen...
           </h2>
-          <p id="quiz-question-context" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p id="quiz-question-context" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Wissenschaftlicher Kontext zur Frage...
           </p>
         </div>
@@ -319,8 +251,8 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
         </div>
 
         <!-- Navigation Buttons -->
-        <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-800">
-          <button id="btn-prev" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
+        <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-200">
+          <button id="btn-prev" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-slate-700 text-sm font-medium disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
@@ -328,7 +260,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
             <span>Zurück</span>
           </button>
 
-          <div class="text-xs text-slate-500 hidden sm:block">
+          <div class="text-xs text-slate-600 hidden sm:block">
             Wähle eine Antwort und bestätige mit „Weiter“.
           </div>
 
@@ -355,30 +287,30 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border" id="result-phenotype-badge">
               ANTWORTPROFIL
             </div>
-            <h1 id="result-phenotype-title" tabindex="-1" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h1 id="result-phenotype-title" tabindex="-1" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               Selbstauskunftsprofil
             </h1>
-            <p id="result-phenotype-summary" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p id="result-phenotype-summary" class="text-sm sm:text-base text-slate-700 leading-relaxed">
               Zusammenfassung des Ergebnisses...
             </p>
           </div>
 
           <!-- Gesamt-Score Anzeige -->
-          <div class="flex-shrink-0 bg-[#090d16] border border-slate-800 rounded-2xl p-5 sm:p-6 text-center min-w-[200px]">
-            <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">Selbstauskunfts-Score</div>
+          <div class="flex-shrink-0 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 text-center min-w-[200px]">
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-600 mb-1">Selbstauskunfts-Score</div>
             <div class="flex items-baseline justify-center gap-1">
-              <span id="result-total-score" class="text-4xl sm:text-5xl font-bold font-mono text-emerald-400">78</span>
-              <span class="text-sm font-mono text-slate-500">/ 100</span>
+              <span id="result-total-score" class="text-4xl sm:text-5xl font-bold font-mono text-emerald-800">78</span>
+              <span class="text-sm font-mono text-slate-600">/ 100</span>
             </div>
-            <div id="result-score-sublabel" class="text-xs text-slate-400 mt-2">
+            <div id="result-score-sublabel" class="text-xs text-slate-600 mt-2">
               Stabile synaptische Homöostase
             </div>
           </div>
         </div>
 
         <!-- Action Toolbar -->
-        <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-slate-800">
-          <button id="btn-copy-markdown" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+        <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-slate-200">
+          <button id="btn-copy-markdown" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-800 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -386,7 +318,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
             <span>Ergebnis-Profil als Markdown kopieren</span>
           </button>
 
-          <button id="btn-restart" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          <button id="btn-restart" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="1 4 1 10 7 10"></polyline>
               <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
@@ -402,15 +334,15 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
         <div class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <h2 class="text-base sm:text-lg font-semibold text-white">Profil der sechs Antwortbereiche</h2>
-              <span class="text-xs font-mono text-cyan-400">0–100 Skala</span>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900">Profil der sechs Antwortbereiche</h2>
+              <span class="text-xs font-mono text-blue-800">0–100 Skala</span>
             </div>
-            <p class="text-xs text-slate-400 mb-4">
+            <p class="text-xs text-slate-600 mb-4">
               Zusammenfassung subjektiver Antworten in sechs Themenbereichen, nicht der gemessenen ECS-Funktion.
             </p>
           </div>
           <div class="relative w-full h-[300px] sm:h-[330px] flex items-center justify-center">
-            <canvas id="ecsRadarChart" role="img" aria-label="Radarübersicht der sechs Antwortbereiche"></canvas><p id="chart-fallback" class="hidden text-sm text-slate-300">Diagramm nicht verfügbar. Alle Werte stehen in der Bereichsübersicht.</p>
+            <canvas id="ecsRadarChart" role="img" aria-label="Radarübersicht der sechs Antwortbereiche"></canvas><p id="chart-fallback" class="hidden text-sm text-slate-700">Diagramm nicht verfügbar. Alle Werte stehen in der Bereichsübersicht.</p>
           </div>
         </div>
 
@@ -418,68 +350,68 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
         <div class="lg:col-span-6 glass-panel rounded-2xl p-6 space-y-5">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <h2 class="text-base sm:text-lg font-semibold text-white">Explorative Modellindizes</h2>
-              <span class="text-xs font-mono text-amber-400">In-silico Proxy</span>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900">Explorative Modellindizes</h2>
+              <span class="text-xs font-mono text-amber-800">In-silico Proxy</span>
             </div>
-            <p class="text-xs text-slate-400">
+            <p class="text-xs text-slate-600">
               Rechenwerte aus Antworten mit frei festgelegten Gewichten. Keine Schätzung tatsächlicher Biomarker oder Rezeptoraktivitäten.
             </p>
           </div>
 
           <!-- Indikator 1: AEA-Tonus -->
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-emerald-400">AEA-Modellindex</span>
-              <span id="bio-aea-val" class="font-mono font-semibold text-white">72% · Stabil</span>
+              <span class="font-semibold text-emerald-800">AEA-Modellindex</span>
+              <span id="bio-aea-val" class="font-mono font-semibold text-slate-900">72% · Stabil</span>
             </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
               <div id="bio-aea-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 72%"></div>
             </div>
-            <p id="bio-aea-desc" class="text-xs text-slate-400 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
+            <p id="bio-aea-desc" class="text-xs text-slate-600 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
           </div>
 
           <!-- Indikator 2: 2-AG-Tonus -->
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-cyan-400">2-AG-Modellindex</span>
-              <span id="bio-2ag-val" class="font-mono font-semibold text-white">68% · Ausgeglichen</span>
+              <span class="font-semibold text-blue-800">2-AG-Modellindex</span>
+              <span id="bio-2ag-val" class="font-mono font-semibold text-slate-900">68% · Ausgeglichen</span>
             </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
               <div id="bio-2ag-bar" class="h-full bg-cyan-500 rounded-full transition-all duration-500" style="width: 68%"></div>
             </div>
-            <p id="bio-2ag-desc" class="text-xs text-slate-400 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
+            <p id="bio-2ag-desc" class="text-xs text-slate-600 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
           </div>
 
           <!-- Indikator 3: FAAH-Abbauaktivität -->
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-amber-400">FAAH-Modellindex</span>
-              <span id="bio-faah-val" class="font-mono font-semibold text-white">Moderat</span>
+              <span class="font-semibold text-amber-800">FAAH-Modellindex</span>
+              <span id="bio-faah-val" class="font-mono font-semibold text-slate-900">Moderat</span>
             </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
               <div id="bio-faah-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 45%"></div>
             </div>
-            <p id="bio-faah-desc" class="text-xs text-slate-400 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
+            <p id="bio-faah-desc" class="text-xs text-slate-600 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
           </div>
 
           <!-- Indikator 4: CB2-Immun-Resilienz -->
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-xl p-4 space-y-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-teal-300">CB2-Modellindex</span>
-              <span id="bio-cb2-val" class="font-mono font-semibold text-white">75% · Robust</span>
+              <span class="font-semibold text-teal-800">CB2-Modellindex</span>
+              <span id="bio-cb2-val" class="font-mono font-semibold text-slate-900">75% · Robust</span>
             </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
               <div id="bio-cb2-bar" class="h-full bg-teal-400 rounded-full transition-all duration-500" style="width: 75%"></div>
             </div>
-            <p id="bio-cb2-desc" class="text-xs text-slate-400 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
+            <p id="bio-cb2-desc" class="text-xs text-slate-600 leading-relaxed"> Dieser illustrative Index wird ausschließlich aus Antworten berechnet und ist kein biologischer Messwert. </p>
           </div>
         </div>
       </div>
 
       <!-- Domänen-Detailanalyse -->
       <div class="glass-panel rounded-2xl p-6 sm:p-8">
-        <h2 class="text-lg font-semibold text-white mb-1">Antwortbereiche im Überblick</h2>
-        <p class="text-xs text-slate-400 mb-5">Rechnerische Zusammenfassung der sechs Themenbereiche. Niedrige Werte sind keine Krankheitsindikatoren.</p>
+        <h2 class="text-lg font-semibold text-slate-900 mb-1">Antwortbereiche im Überblick</h2>
+        <p class="text-xs text-slate-600 mb-5">Rechnerische Zusammenfassung der sechs Themenbereiche. Niedrige Werte sind keine Krankheitsindikatoren.</p>
         <div id="domain-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Dynamisch gefüllt -->
         </div>
@@ -487,7 +419,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
 
       <!-- Personalisierte Evidenz-Empfehlungen (Verknüpfung zu den Projekten) -->
       <div class="space-y-4">
-        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           <span>Wissensangebote zur Vertiefung</span>
         </h2>
@@ -497,16 +429,16 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-l-4 border-l-emerald-500">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">1. Nutritive Modulation</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">ECS Food Atlas</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-emerald-800">1. Nutritive Modulation</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-800 border border-emerald-500/30">ECS Food Atlas</span>
               </div>
-              <h3 class="text-base sm:text-lg font-semibold text-white mb-3">Ernährung und ECS: Forschungsstand</h3>
-              <ul id="rec-nutrition-list" class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-6">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-3">Ernährung und ECS: Forschungsstand</h3>
+              <ul id="rec-nutrition-list" class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-6">
                 <!-- Dynamisch je nach Profil -->
               </ul>
             </div>
 
-            <a href="/ecs-food-atlas/" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium transition-colors">
+            <a href="/ecs-food-atlas/" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-800 text-xs sm:text-sm font-medium transition-colors">
               <span>Substanzen im ECS Food Atlas nachschlagen</span>
               <span>→</span>
             </a>
@@ -516,16 +448,16 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-l-4 border-l-cyan-500">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">2. Physiologische Protokolle</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Bio-Regulation</span>
+                <span class="text-xs font-mono uppercase tracking-wider text-blue-800">2. Physiologische Protokolle</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-cyan-500/10 text-blue-800 border border-cyan-500/30">Bio-Regulation</span>
               </div>
-              <h3 class="text-base sm:text-lg font-semibold text-white mb-3">Lebensstil und ECS: Forschungsstand</h3>
-              <ul id="rec-lifestyle-list" class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-6">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-3">Lebensstil und ECS: Forschungsstand</h3>
+              <ul id="rec-lifestyle-list" class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-6">
                 <!-- Dynamisch je nach Profil -->
               </ul>
             </div>
 
-            <a href="/ecs-wissensatlas/" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium transition-colors">
+            <a href="/ecs-wissensatlas/" class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-blue-800 text-xs sm:text-sm font-medium transition-colors">
               <span>Signalwege im Wissensatlas vertiefen</span>
               <span>→</span>
             </a>
@@ -533,27 +465,27 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
         </div>
 
         <!-- Karte 3: Wissensatlas & Buch-Vertiefung -->
-        <div class="glass-panel rounded-2xl p-6 sm:p-7 bg-gradient-to-r from-[#111827] via-[#111827] to-[#0f1f2e] border border-slate-800">
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 bg-gradient-to-r from-white via-white to-blue-50 border border-slate-200">
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
-              <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-400">
+              <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-800">
                 <span>WISSENSCHAFTLICHE VERTIEFUNG</span>
                 <span>•</span>
                 <span>FACHLITERATUR & WISSENSATLAS</span>
               </div>
-              <h3 class="text-base sm:text-lg font-semibold text-white">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900">
                 „Das Endocannabinoid-System“ & Interaktiver Wissensatlas
               </h3>
-              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 Für eine tiefgehende Analyse der Rezeptor-Pharmakologie (CB1, CB2, TRPV1, PPAR-α), des Endocannabinoidoms sowie der Genetik rund um <strong>FAAH rs324420</strong> und <strong>CNR1</strong> findest du alle strukturierten Monographien im <strong>Wissensatlas</strong> sowie im Fachbuch <em>„Das Endocannabinoid-System“</em> von Marcel Molitor.
               </p>
             </div>
 
             <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto flex-shrink-0">
-              <a href="/ecs-wissensatlas/" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-medium text-center transition-colors">
+              <a href="/ecs-wissensatlas/" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-blue-50 border border-slate-300 text-slate-900 text-xs sm:text-sm font-medium text-center transition-colors">
                 Zum Wissensatlas →
               </a>
-              <a href="/ecs-lesereihe/" class="px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-medium text-center transition-colors">
+              <a href="/ecs-lesereihe/" class="px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-800 text-xs sm:text-sm font-medium text-center transition-colors">
                 Mehr zum Buch erfahren →
               </a>
             </div>
@@ -562,24 +494,13 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
       </div>
     </section>
 
-    <aside class="molitor-support-banner" aria-label="Freiwillige Projektunterstützung"><span>Gefällt dir dieses Projekt? Unterstütze freiwillig meine unabhängige Arbeit.</span><a class="molitor-support-cta" href="https://www.paypal.biz/molitormarcel93"><span aria-hidden="true">♥</span> Projekt mit PayPal unterstützen</a></aside>
+    <aside id="unterstuetzen" class="molitor-support-banner" aria-label="Freiwillige Projektunterstützung"><span>Gefällt dir dieses Projekt? Unterstütze freiwillig meine unabhängige Arbeit.</span><a class="molitor-support-cta" href="https://www.paypal.biz/molitormarcel93"><span aria-hidden="true">♥</span> Projekt mit PayPal unterstützen</a></aside>
     <details class="molitor-method"><summary>Methodik und Grenzen des Fragebogens</summary><p>Je zwei Fragen ergeben einen Themenbereich. Antworten werden mit 0–4 Punkten bewertet, der Bereichswert ist die Summe geteilt durch 8, mal 100 (gerundet). Der Gesamtscore ist der gerundete Mittelwert der sechs Bereiche.</p><p>Die vier Modellindizes verwenden explorative, nicht empirisch kalibrierte Gewichtungen. Es gibt keine klinisch validierten Schwellenwerte oder Normstichprobe. Die CECD-Hypothese ist kein Nachweis eines individuellen Mangels.</p><p>Die Skala zeigt ausschließlich die gewählten Antworten; sie ist kein Verfahren zur Bestimmung des ECS-Tonus.</p></details>
     <details class="molitor-method"><summary>Datenschutz und Umgang mit Antworten</summary><p>Der Anwendungscode hält Antworten im Arbeitsspeicher des Browsers und speichert sie nicht dauerhaft. Der Markdown-Export erfolgt nur auf deinen Wunsch. Beim Aufruf werden externe Bibliotheken über CDNs geladen; dabei können technische Verbindungsdaten an diese Anbieter übertragen werden. Teile keine persönlichen Gesundheitsdaten öffentlich.</p></details>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-[#070a12] py-6 px-4 sm:px-6 mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>
-        © 2026 <a href="/de.html" class="text-slate-300 hover:text-emerald-400 transition-colors">MOLITOR Research</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="/de.html" class="hover:text-slate-300 transition-colors">Hauptseite</a>
-        <a href="/ecs-wissensatlas/" class="hover:text-slate-300 transition-colors">Wissensatlas</a>
-        <a href="/ecs-food-atlas/" class="hover:text-slate-300 transition-colors">ECS Food Atlas</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="tonus-footer"><div class="wrap footer-grid"><div><strong>MOLITOR</strong><p>Unabhängige Endocannabinoid-Forschung und offenes Wissen aus Deutschland.</p><p>Marcel Molitor</p></div><nav aria-label="Forschung"><h2>Forschung</h2><a href="/research-fields/de.html">Forschungsfelder</a><a href="/research-notes/?lang=de">Forschungsprojekte</a><a href="/research-notes/publications-de.html">Publikationen</a></nav><nav aria-label="Wissen"><h2>Wissen</h2><a href="/ecs-wissensatlas/">Wissensatlas</a><a href="/ecs-food-atlas/">Food Atlas</a><a href="/ecs-lesereihe/">Bücher</a></nav><nav aria-label="MOLITOR"><h2>MOLITOR</h2><a href="/ueber-mich/">Über mich</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav></div><div class="wrap footer-bottom">© 2026 Marcel Molitor <a href="#main-content">Zum Hauptinhalt ↑</a></div></footer>
 
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT LOGIK (ASSESSMENT ENGINE, SCORING & CHART.JS)              -->
@@ -895,9 +816,9 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
       pillsContainer.innerHTML = DOMAINS.map((d, idx) => {
         const isCurrent = idx === q.domainIndex;
         const isDone = idx < q.domainIndex || (answers[idx * 2] !== null && answers[idx * 2 + 1] !== null);
-        let bgClass = 'bg-slate-800/70 text-slate-500 border-slate-800';
-        if (isCurrent) bgClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 font-semibold';
-        else if (isDone) bgClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+        let bgClass = 'bg-slate-100 text-slate-600 border-slate-200';
+        if (isCurrent) bgClass = 'bg-emerald-500/20 text-emerald-800 border-emerald-500/50 font-semibold';
+        else if (isDone) bgClass = 'bg-cyan-500/15 text-blue-800 border-cyan-500/30';
 
         return `
           <div class="text-[10px] sm:text-xs font-mono text-center py-1 px-1 rounded border truncate ${bgClass}" title="${d.fullName}">
@@ -921,20 +842,20 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           <button
             type="button"
             data-score="${opt.score}" aria-pressed="${isSelected}"
-            class="option-card w-full text-left p-4 rounded-xl border ${isSelected ? 'selected' : 'border-slate-800 bg-[#0b1120]'} flex items-start gap-3.5 cursor-pointer"
+            class="option-card w-full text-left p-4 rounded-xl border ${isSelected ? 'selected' : 'border-slate-200 bg-slate-50'} flex items-start gap-3.5 cursor-pointer"
           >
             <div class="mt-0.5 w-6 h-6 rounded-full border flex-shrink-0 flex items-center justify-center font-mono text-xs ${
               isSelected
                 ? 'border-emerald-400 bg-emerald-500 text-slate-950 font-bold'
-                : 'border-slate-600 text-slate-400'
+                : 'border-slate-400 text-slate-600'
             }">
               ${opt.score + 1}
             </div>
             <div class="space-y-1">
-              <div class="text-sm sm:text-base font-medium ${isSelected ? 'text-white' : 'text-slate-200'}">
+              <div class="text-sm sm:text-base font-medium ${isSelected ? 'text-slate-900' : 'text-slate-800'}">
                 ${opt.label}
               </div>
-              <div class="text-xs text-slate-400 leading-relaxed">
+              <div class="text-xs text-slate-600 leading-relaxed">
                 ${opt.detail}
               </div>
             </div>
@@ -1017,8 +938,8 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           title: 'Niedrigerer Selbstauskunfts-Score',
           summary: 'Die Antworten zeigen häufiger wahrgenommene Belastungen. Daraus lässt sich kein ECS-Mangel ableiten.',
           accentClass: 'border-t-amber-500',
-          badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-          scoreColor: 'text-amber-400',
+          badgeClass: 'bg-amber-500/15 text-amber-800 border-amber-500/40',
+          scoreColor: 'text-amber-800',
           sublabel: 'Nicht klinisch validierter Rechenwert'
         };
       } else if (stdDev > 22 && totalScore >= 42 && totalScore < 75) {
@@ -1027,8 +948,8 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           title: 'Uneinheitliches Antwortprofil',
           summary: 'Die Antworten unterscheiden sich zwischen den Bereichen. Das sagt nichts über FAAH- oder MAGL-Aktivität aus.',
           accentClass: 'border-t-cyan-500',
-          badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
-          scoreColor: 'text-cyan-400',
+          badgeClass: 'bg-cyan-500/15 text-blue-800 border-cyan-500/40',
+          scoreColor: 'text-blue-800',
           sublabel: 'Nicht klinisch validierter Rechenwert'
         };
       } else if (totalScore >= 82 && aeaScore >= 80) {
@@ -1037,8 +958,8 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           title: 'Höherer Selbstauskunfts-Score',
           summary: 'Die Antworten weisen auf häufiger positiv bewertete Erfahrungen hin. Ein biologischer Phänotyp oder Genotyp lässt sich daraus nicht bestimmen.',
           accentClass: 'border-t-emerald-400',
-          badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-          scoreColor: 'text-emerald-400',
+          badgeClass: 'bg-emerald-500/20 text-emerald-800 border-emerald-500/40',
+          scoreColor: 'text-emerald-800',
           sublabel: 'Nicht klinisch validierter Rechenwert'
         };
       } else {
@@ -1047,8 +968,8 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           title: 'Selbstauskunftsprofil',
           summary: 'Der Score fasst die Antworten zusammen. Er zeigt keine tatsächliche Aktivität des Endocannabinoid-Systems.',
           accentClass: 'border-t-emerald-500',
-          badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
-          scoreColor: 'text-emerald-400',
+          badgeClass: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/40',
+          scoreColor: 'text-emerald-800',
           sublabel: 'Nicht klinisch validierter Rechenwert'
         };
       }
@@ -1084,19 +1005,19 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
         const isWeakest = d.id === weakestDomainId && d.score < 75;
         const barColor = d.score >= 70 ? 'bg-emerald-500' : d.score >= 45 ? 'bg-cyan-500' : 'bg-amber-500';
         return `
-          <div class="bg-[#0b1120] border ${isWeakest ? 'border-amber-500/50' : 'border-slate-800'} rounded-xl p-4 flex flex-col justify-between">
+          <div class="bg-slate-50 border ${isWeakest ? 'border-amber-500/50' : 'border-slate-200'} rounded-xl p-4 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold text-slate-200">${d.fullName}</span>
-                <span class="font-mono text-sm font-bold text-white">${d.score}%</span>
+                <span class="text-xs font-semibold text-slate-800">${d.fullName}</span>
+                <span class="font-mono text-sm font-bold text-slate-900">${d.score}%</span>
               </div>
-              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mb-3">
                 <div class="h-full ${barColor} rounded-full" style="width: ${d.score}%"></div>
               </div>
-              <p class="text-xs text-slate-400 leading-relaxed">${d.description}</p>
+              <p class="text-xs text-slate-600 leading-relaxed">${d.description}</p>
             </div>
             ${isWeakest ? `
-              <div class="mt-3 pt-2 border-t border-slate-800/80 text-[11px] font-mono text-amber-400">
+              <div class="mt-3 pt-2 border-t border-slate-200 text-[11px] font-mono text-amber-800">
                 ⚡ Niedrigster Antwortbereich
               </div>
             ` : ''}
@@ -1140,11 +1061,11 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
           datasets: [{
             label: 'Antwortscore (0–100)',
             data: domainScores.map(d => d.score),
-            backgroundColor: 'rgba(37, 99, 235, 0.20)',
-            borderColor: '#60a5fa',
+            backgroundColor: 'rgba(23, 103, 189, 0.14)',
+            borderColor: '#1767bd',
             borderWidth: 2.5,
             pointBackgroundColor: '#06b6d4',
-            pointBorderColor: '#090d16',
+            pointBorderColor: '#ffffff',
             pointBorderWidth: 2,
             pointRadius: 4.5,
             pointHoverRadius: 6
@@ -1165,13 +1086,13 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
                 font: { family: 'Consolas', size: 10 }
               },
               grid: {
-                color: 'rgba(148, 163, 184, 0.14)'
+                color: 'rgba(69, 91, 115, 0.22)'
               },
               angleLines: {
-                color: 'rgba(148, 163, 184, 0.14)'
+                color: 'rgba(69, 91, 115, 0.22)'
               },
               pointLabels: {
-                color: '#cbd5e1',
+                color: '#142c46',
                 font: { family: 'Segoe UI', size: 11, weight: '500' }
               }
             }
@@ -1183,7 +1104,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
             tooltip: {
               backgroundColor: '#0f172a',
               titleColor: '#f8fafc',
-              bodyColor: '#10b981',
+              bodyColor: '#dbeafe',
               borderColor: '#1e293b',
               borderWidth: 1,
               padding: 10,
@@ -1305,5 +1226,7 @@ footer{background:var(--space)!important}footer a{display:inline-flex;align-item
       }
     });
   </script>
-</body>
+<script>
+(function(){const btn=document.getElementById("molitor-mobile-menu"),links=document.getElementById("molitor-main-navlinks");if(!btn||!links)return;const mq=window.matchMedia("(max-width:700px)");function sync(){btn.hidden=!mq.matches;links.dataset.collapsed=String(mq.matches);btn.setAttribute("aria-expanded",String(!mq.matches));}btn.addEventListener("click",()=>{const open=btn.getAttribute("aria-expanded")!=="true";btn.setAttribute("aria-expanded",String(open));links.dataset.collapsed=String(!open);});mq.addEventListener("change",sync);sync();})();
+</script></body>
 </html>
